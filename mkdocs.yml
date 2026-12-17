@@ -46,6 +46,10 @@ plugins:
             Middlewares Oficiais: "Official Middlewares"
             Middlewares da Comunidade: "Community Middlewares"
             Middlewares no Horse: "Middlewares in Horse"
+            Arquivos estáticos: "Static files"
+            Perguntas frequentes: "Frequently asked questions"
+            Usando middlewares: "Using middlewares"
+            Escrevendo middlewares: "Writing middlewares"
             Provedores: "Providers"
 
 markdown_extensions:
@@ -85,9 +89,13 @@ nav:
       - basic-routing.md
   - Guia:
       - "routing.md"
+      - "static-files.md"
+      - "faq.md"
   - Recursos:
       - Middlewares:
           - "middlewares/middlewares.md"
+          - "middlewares/using-middlewares.md"
+          - "middlewares/writing-middlewares.md"
           - Middlewares Oficiais:
               - "middlewares/jhonson.md"
               - "middlewares/basic-auth.md"

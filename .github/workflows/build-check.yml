@@ -1,0 +1,34 @@
+name: Check docs build
+
+# Builds the docs on every PR to master so a broken page, link or nav
+# entry is caught before merging. It never deploys — the deploy to
+# GitHub Pages still happens only on push to master (blank.yml).
+
+on:
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: "recursive"
+          fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          architecture: 'x64'
+
+      - name: Install dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Build Site
+        run: mkdocs build

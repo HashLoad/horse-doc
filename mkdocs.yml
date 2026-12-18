@@ -1,73 +1,136 @@
+# mkdocs.yml — Horse documentation (HashLoad/horse-doc)
+#
+# Stack: MkDocs 1.6.1 + Material 9.7.7 + mkdocs-static-i18n 1.3.1
+# (pinned in requirements.txt). Published at
+# https://hashload.github.io/horse-doc/ via `mkdocs gh-deploy`
+# (.github/workflows/blank.yml); PRs only run `mkdocs build`
+# (.github/workflows/build-check.yml).
+#
+# Languages: pt (default, files without suffix) and en (files with
+# the `.en.md` suffix). One single `nav` (in pt) + `nav_translations`
+# below — do NOT switch to `reconfigure_nav`.
+#
+# NOTE ON SEQUENCING: this nav references the 55 pages of the redesign
+# (see ia/ia.md). Pages that do not exist yet in docs/ produce build
+# WARNINGS (not errors, unless --strict is used). Land this file together
+# with the content, or expect warnings until all pages exist.
+
 site_name: Horse
+site_url: https://hashload.github.io/horse-doc/
 site_description: Horse web framework, an Express inspired web framework for Delphi. Designed to ease things up for fast development in a minimalist way and with high performance.
 repo_url: https://github.com/HashLoad/horse
-edit_uri: ""
+repo_name: HashLoad/horse
+# Absolute edit URL: MkDocs urljoin() keeps an absolute edit_uri as-is,
+# so the "Edit this page" button points at the docs repo (horse-doc)
+# while the header GitHub icon keeps pointing at the framework repo.
+edit_uri: "https://github.com/HashLoad/horse-doc/edit/master/docs/"
+copyright: Copyright &copy; HashLoad
+
 theme:
-  icon:
-    logo: material/horse
-    repo: fontawesome/brands/github
-  language: pt
-  # languages:
-  # - en: /en/
-  # - pt: /pt/
-  palette:
-    primary: deep orange
-
   name: material
+  language: pt
+  # Logo: docs/assets/horse.png exists in the repo (the previous
+  # `icon.logo: material/horse` named a Material icon that does not
+  # exist, so no logo rendered). `theme.logo` renders the image.
+  logo: assets/horse.png
+  favicon: assets/horse.png
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    # Light / dark toggle, following the OS preference by default.
+    # Deep orange is kept as the primary colour (existing identity).
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
   features:
+    # Navigation
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - navigation.footer
     - header.autohide
-    - search.seggest
+    # Search (typo fixed: was `search.seggest`, silently ignored)
+    - search.suggest
     - search.highlight
-    - contents.tabs.link
-
-plugins:
-  - search
-  - i18n:
-      docs_structure: suffix
-      languages:
-        - locale: pt
-          name: Português
-          default: true
-          build: true
-          nav_translations:
-            section title: "Seção"
-            subsection: "Subseção"
-            page title: "Página com título traduzido"
-        - locale: en
-          name: English
-          build: true
-          nav_translations:
-            section title: "Section"
-            subsection: "Subsection"
-            page title: "Page with title translated"
-            Guia: "Guide"
-            Introdução: "Introduction"
-            Recursos: "Resources"
-            Middlewares Oficiais: "Official Middlewares"
-            Middlewares da Comunidade: "Community Middlewares"
-            Middlewares no Horse: "Middlewares in Horse"
-            Arquivos estáticos: "Static files"
-            Perguntas frequentes: "Frequently asked questions"
-            Usando middlewares: "Using middlewares"
-            Escrevendo middlewares: "Writing middlewares"
-            Provedores: "Providers"
+    # Content
+    - content.action.edit
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
 
 markdown_extensions:
   - abbr
+  - admonition
   - attr_list
+  - md_in_html
   - pymdownx.snippets
   - pymdownx.tasklist:
       custom_checkbox: true
-  - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.superfences:
       preserve_tabs: true
       custom_fences:
-        # Mermaid diagrams
+        # Mermaid diagrams (fence only; rendering needs mermaid.js,
+        # deliberately NOT added — no external dependency)
         - name: mermaid
           class: mermaid
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.details
+  - toc:
+      permalink: true
   - footnotes
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      # Both default to true in mkdocs-static-i18n 1.3.1; set explicitly
+      # so the intent is visible: per-language Material config (language
+      # selector) and per-language search index.
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: pt
+          name: Português
+          default: true
+          build: true
+        - locale: en
+          name: English
+          build: true
+          nav_translations:
+            Começando: "Getting Started"
+            Guia: "Guide"
+            Referência da API: "API Reference"
+            Provedores: "Providers"
+            Middlewares: "Middlewares"
+            Middlewares Oficiais: "Official Middlewares"
+            Middlewares da Comunidade: "Community Middlewares"
+            Horse Logger: "Horse Logger"
+            Comunidade: "Community"
+            # Page titles (legacy — kept during the transition; they
+            # become redundant once every page has its own .en.md,
+            # because the en title then comes from the page H1):
+            Middlewares no Horse: "Middlewares in Horse"
+            Arquivos estáticos: "Static files"
+            Perguntas frequentes: "Frequently asked questions"
+            Usando middlewares: "Using middlewares"
+            Escrevendo middlewares: "Writing middlewares"
 
 extra:
   social:
@@ -78,36 +141,72 @@ extra:
     - icon: fontawesome/brands/discord
       link: https://discord.gg/VBBPhv6m
 
+extra_css:
+  - stylesheets/extra.css
+
 nav:
-  # - Languages:
-  # - en: /en/
-  # - pt: /pt/
   - index.md
-  - Introdução:
+  - Começando:
       - installation.md
       - hello-world.md
       - basic-routing.md
   - Guia:
-      - "routing.md"
-      - "static-files.md"
-      - "faq.md"
-  - Recursos:
-      - Middlewares:
-          - "middlewares/middlewares.md"
-          - "middlewares/using-middlewares.md"
-          - "middlewares/writing-middlewares.md"
-          - Middlewares Oficiais:
-              - "middlewares/jhonson.md"
-              - "middlewares/basic-auth.md"
-              - "middlewares/horse-cors.md"
-              - "middlewares/octet-stream.md"
-              - "middlewares/horse-jwt.md"
-              - "middlewares/handle-exception.md"
-              - Horse Logger:
-                  - "middlewares/horse-logger/how-to-use.md"
-                  - Provedores:
-                      - "middlewares/horse-logger/providers/console.md"
-                      - "middlewares/horse-logger/providers/file.md"
-              - "middlewares/horse-compression.md"
-          - Middlewares da Comunidade:
-              - "middlewares/swagdoc.md"
+      - routing.md
+      - guide/request-response.md
+      - guide/websocket.md
+      - guide/streaming.md
+      - static-files.md
+      - guide/lifecycle-hooks.md
+      - guide/dependency-injection.md
+      - guide/graceful-shutdown.md
+      - guide/multi-instance.md
+      - guide/telemetry.md
+      - guide/deployment.md
+      - guide/compiler-support.md
+      - guide/security-auth.md
+      - guide/ssl-tls.md
+      - guide/architecture-patterns.md
+      - guide/database-pooling.md
+      - guide/memory-buffer-pool.md
+  - Referência da API:
+      - api/thorse.md
+      - api/request.md
+      - api/response.md
+      - api/routing.md
+      - api/errors.md
+      - api/params.md
+      - api/instance.md
+      - api/websocket.md
+      - api/streaming.md
+      - api/grpc.md
+      - Provedores:
+          - providers.md
+          - providers/epoll.md
+          - providers/iocp.md
+          - providers/httpsys.md
+      - api/internals.md
+  - Middlewares:
+      - middlewares/middlewares.md
+      - middlewares/using-middlewares.md
+      - middlewares/writing-middlewares.md
+      - Middlewares Oficiais:
+          - middlewares/jhonson.md
+          - middlewares/horse-jwt.md
+          - middlewares/horse-cors.md
+          - middlewares/octet-stream.md
+          - middlewares/basic-auth.md
+          - middlewares/horse-compression.md
+          - middlewares/handle-exception.md
+          - Horse Logger:
+              - middlewares/horse-logger/how-to-use.md
+              - Provedores:
+                  - middlewares/horse-logger/providers/console.md
+                  - middlewares/horse-logger/providers/file.md
+          - middlewares/response-cache.md
+          - middlewares/horse-wizard.md
+      - Middlewares da Comunidade:
+          - middlewares/swagdoc.md
+  - faq.md
+  - Comunidade:
+      - guidelines.md
+      - ai-skills.md

@@ -6,38 +6,38 @@ order: 1
 
 # Hello world!
 
-First create a console project in Delphi or Lazarus, save the project with the name you want (in this example, it will be saved as *hashload_horse*). Then install Horse as a dependency on your project, according to the [installation guide](../installation).
+First create a console project in Delphi or Lazarus and save the project with the name you want. Then install Horse as a dependency of your project, according to the [installation guide](installation.md).
 
-After Horse is created and installed in your project, include the following code:
+After the project is created and Horse is installed, include the following code:
 
 === "Delphi"
 
-    ``` delphi
+    ```delphi
     uses
       System.SysUtils,
       Horse;
 
     const
-        HORSE_PORT = 9000;
+      HORSE_PORT = 9000;
 
     begin
       THorse.Get('/',
         procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
         begin
-          Res.Send('Hello Word!');
+          Res.Send('Hello World!');
         end);
 
       THorse.Listen(HORSE_PORT,
-        procedure(Horse: THorse)
+        procedure
         begin
-          Writeln(Format('Server is running on %s:%d', [Horse.Host, Horse.Port]));
-        end)
+          Writeln(Format('Server is running on %s:%d', [THorse.Host, THorse.Port]));
+        end);
     end.
     ```
 
 === "Lazarus"
 
-    ``` delphi
+    ```delphi
     {$MODE DELPHI}{$H+}
 
     uses
@@ -49,12 +49,12 @@ After Horse is created and installed in your project, include the following code
 
     procedure GetHelloWorld(Req: THorseRequest; Res: THorseResponse; Next: TNextProc);
     begin
-      Res.Send('Hello Word!');
+      Res.Send('Hello World!');
     end;
 
-    procedure HorseListenCallback(Horse: THorse);
+    procedure HorseListenCallback;
     begin
-      Writeln(Format('Server is running on %s:%d', [Horse.Host, Horse.Port]));
+      Writeln(Format('Server is running on %s:%d', [THorse.Host, THorse.Port]));
     end;
 
     begin
@@ -63,14 +63,50 @@ After Horse is created and installed in your project, include the following code
     end.
     ```
 
-The application starts a server and listens for connections on port 9000. The application responds with a **Hello, world!** on the route **(/)** to the _client_ that made the _request_. For all other paths, it will respond with a **Not Found** message and _status code_ **404**
+The application starts a server and listens for connections on port 9000. The application responds with **Hello World!** on the route **(/)** to the *client* that made the *request*. For all other paths, it will respond with a **Not Found** message and *status code* **404**.
 
-Now, compile and run the application. You will have as a result on the console something like **Server is running on 0.0.0.0:9000**
+Now, compile and run the application. You will see the following message on the console: **Server is running on 0.0.0.0:9000**
 
 Then open a browser, type http://localhost:9000/ in the address bar and browse to view the output.
 
-If you were able to view the result in your browser, this is great, your server worked correctly. Now you're ready to evolve on Horse!
+## Simplifying
 
-See more at: [Understanding routing](../basic-routing)
+If you do not need to print a message on the console, or you do not want to change the default port used by Horse, you can simplify the code even further, like this:
+
+=== "Delphi"
+
+    ```delphi
+    uses Horse;
+
+    begin
+      THorse.Get('/',
+        procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
+        begin
+          Res.Send('Hello World!');
+        end);
+
+      THorse.Listen;
+    end.
+    ```
+
+=== "Lazarus"
+
+    ```delphi
+    {$MODE DELPHI}{$H+}
+
+    uses Horse;
+
+    procedure GetHelloWorld(Req: THorseRequest; Res: THorseResponse; Next: TNextProc);
+    begin
+      Res.Send('Hello World!');
+    end;
+
+    begin
+      THorse.Get('/', GetHelloWorld);
+      THorse.Listen;
+    end.
+    ```
+
+If you were able to view the result in your browser, this is great — your server worked correctly. Now you're ready to evolve on Horse! The next step is to understand how to declare routes — see [Basic routing](basic-routing.md).
 
 --8<-- "includes/abbreviations.md"

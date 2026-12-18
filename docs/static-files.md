@@ -12,7 +12,7 @@ O **Horse** não tem um middleware próprio para servir uma pasta inteira de arq
 
 O método `Res.SendFile(AFileName)` abre o arquivo, detecta o `Content-Type` pela extensão e o envia ao cliente com `Content-Disposition: inline` (o navegador exibe o arquivo quando souber como fazê-lo). Se o arquivo não existir, é levantada uma exceção — trate-a com o [Handle Exception](middlewares/handle-exception.md) ou com o [manipulador global de erros](middlewares/using-middlewares.md#manipulador-global-de-erros-onerror).
 
-## 🤙 Exemplos de Uso
+## Exemplos de uso
 
 === "Delphi"
 
@@ -164,20 +164,26 @@ end.
 
 Com a pasta `static/` ao lado do executável, `http://localhost:9000/index.html` e `http://localhost:9000/app.js` passam a responder com os arquivos correspondentes.
 
-## ✔️ Compatibilidade
+## Compatibilidade
 
-| Opção                                             | Delphi               | Lazarus                    |
-| ------------------------------------------------- | -------------------- | -------------------------- |
-| `Res.SendFile` / `Res.Download` / `Res.Render`    | &nbsp;&nbsp;&nbsp;✔️ | &nbsp;&nbsp;&nbsp;&nbsp;✔️ |
-| `Res.Send(TStream)` + horse-octet-stream          | &nbsp;&nbsp;&nbsp;✔️ | &nbsp;&nbsp;&nbsp;&nbsp;✔️ |
-| horse-server-static                               | &nbsp;&nbsp;&nbsp;✔️ | &nbsp;&nbsp;&nbsp;&nbsp;❌ |
-| horse-staticfiles                                 | &nbsp;&nbsp;&nbsp;✔️ | &nbsp;&nbsp;&nbsp;&nbsp;❌ |
+| Opção | Delphi | Lazarus |
+| --- | --- | --- |
+| `Res.SendFile` / `Res.Download` / `Res.Render` | ✔️ | ✔️ |
+| `Res.Send(TStream)` + horse-octet-stream | ✔️ | ✔️ |
+| horse-server-static | ✔️ | ❌ |
+| horse-staticfiles | ✔️ | ❌ |
 
-## ⚠️ Avisos
+## Avisos
 
 - Nunca monte o caminho do arquivo diretamente a partir de um parâmetro da URL sem validar: um caminho como `../../senhas.txt` pode vazar arquivos fora da pasta pública. Valide o caminho (por exemplo, com `ExpandFileName` e conferindo se o resultado continua dentro da pasta permitida) antes de chamar `SendFile` ou `Download`.
 - Arquivos grandes são lidos em memória durante o envio; para downloads pesados, prefira o envio por stream.
 - Links para os repositórios: [horse-server-static](https://github.com/CachopaWeb/horse-server-static) e [horse-staticfiles](https://github.com/CarlosHe/horse-staticfiles).
 - Caso tenha alguma sugestão, envie um **Pull Request**.
+
+## Veja também
+
+- [Requisição e resposta](guide/request-response.md) — `Res.SendFile`, `Download` e `Render` no contexto geral da resposta.
+- [Octet Stream](middlewares/octet-stream.md) — o middleware oficial para envio de streams.
+- [Middlewares](middlewares/middlewares.md) — o catálogo completo, com o aviso de suporte aos middlewares da comunidade.
 
 --8<-- "includes/abbreviations.md"

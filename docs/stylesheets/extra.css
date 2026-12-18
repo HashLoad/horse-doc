@@ -1,0 +1,13 @@
+/* horse-doc — minimal Material theme tweaks.
+   No external dependencies; keep this file small. */
+
+/* Keep the header logo (assets/horse.png) within the header height. */
+.md-header__button.md-logo img {
+  height: 2rem;
+  width: auto;
+}
+
+/* Centre rendered Mermaid diagrams (when mermaid.js is ever added). */
+.mermaid {
+  text-align: center;
+}

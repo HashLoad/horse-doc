@@ -1,0 +1,3781 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Horse web framework, an Express inspired web framework for Delphi. Designed to ease things up for fast development in a minimalist way and with high performance.">
+      
+      
+      
+        <link rel="canonical" href="https://hashload.github.io/horse-doc/en/providers/">
+      
+      
+        <link rel="prev" href="../api/grpc/">
+      
+      
+        <link rel="next" href="epoll/">
+      
+      
+        
+          <link rel="alternate" href="../../providers/" hreflang="pt">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/horse.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Providers - Horse</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#providers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../" title="Horse" class="md-header__button md-logo" aria-label="Horse" data-md-component="logo">
+      
+  <img src="../../assets/horse.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Horse
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Providers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../providers/" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/HashLoad/horse" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    HashLoad/horse
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Welcome
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../installation/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../routing/" class="md-tabs__link">
+          
+  
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../api/thorse/" class="md-tabs__link">
+          
+  
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../middlewares/middlewares/" class="md-tabs__link">
+          
+  
+  
+  Middlewares
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Frequently asked questions
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guidelines/" class="md-tabs__link">
+          
+  
+  
+  Community
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Horse" class="md-nav__button md-logo" aria-label="Horse" data-md-component="logo">
+      
+  <img src="../../assets/horse.png" alt="logo">
+
+    </a>
+    Horse
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/HashLoad/horse" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    HashLoad/horse
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hello-world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello world!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basic-routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/request-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request and response
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming (NDJSON and SSE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../static-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Static files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/lifecycle-hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/dependency-injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependency injection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/graceful-shutdown/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graceful shutdown
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/multi-instance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple instances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/compiler-support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compiler support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/security-auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security and authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/ssl-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS and TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/architecture-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/database-pooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database connection pooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/memory-buffer-pool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory buffer pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/thorse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorseRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorseResponse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Router, groups and routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors and HTTP status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameters, Cookies and Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/instance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorseInstance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket (API)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming (API)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/grpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-two-axis-model-the-host-axis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The two-axis model (+ the Host axis)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#full-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full catalog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Full catalog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#built-in-in-this-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built in (in this repository)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-packages-not-in-this-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External packages (not in this repository)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defines-new-names-and-legacy-aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defines: new names and legacy aliases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compatibility-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thorsecrosssocketconfig-and-listenwithconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseCrossSocketConfig and ListenWithConfig
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="THorseCrossSocketConfig and ListenWithConfig">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tls-in-listenwithconfig-fail-fast-rejection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS in ListenWithConfig (fail-fast rejection)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thorseiohandlessl-indy-delphi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorse.IOHandleSSL (Indy, Delphi)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indy-defaults-consolevcldaemon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indy defaults (Console/VCL/Daemon)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Indy defaults (Console/VCL/Daemon)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tcp_nodelay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP_NODELAY
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="epoll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    epoll Provider (Linux)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="iocp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IOCP Provider (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="httpsys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HttpSys Provider (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals and Advanced Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Middlewares
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Middlewares
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/middlewares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Middlewares in Horse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/using-middlewares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using middlewares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/writing-middlewares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing middlewares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official Middlewares
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Official Middlewares
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/jhonson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jhonson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/horse-jwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/horse-cors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse CORS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/octet-stream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Octet Stream
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/basic-auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/horse-compression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/handle-exception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handle Exception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4_8" id="__nav_5_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse Logger
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Horse Logger
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/horse-logger/how-to-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse Logger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4_8_2" id="__nav_5_4_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_4_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/horse-logger/providers/console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/horse-logger/providers/file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/response-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Response Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/horse-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse Wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community Middlewares
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community Middlewares
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../middlewares/swagdoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SwagDoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequently asked questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI agents and skills
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-two-axis-model-the-host-axis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The two-axis model (+ the Host axis)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#full-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full catalog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Full catalog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#built-in-in-this-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built in (in this repository)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-packages-not-in-this-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External packages (not in this repository)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defines-new-names-and-legacy-aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defines: new names and legacy aliases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compatibility-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thorsecrosssocketconfig-and-listenwithconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseCrossSocketConfig and ListenWithConfig
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="THorseCrossSocketConfig and ListenWithConfig">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tls-in-listenwithconfig-fail-fast-rejection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS in ListenWithConfig (fail-fast rejection)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thorseiohandlessl-indy-delphi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorse.IOHandleSSL (Indy, Delphi)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indy-defaults-consolevcldaemon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indy defaults (Console/VCL/Daemon)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Indy defaults (Console/VCL/Daemon)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tcp_nodelay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP_NODELAY
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/HashLoad/horse-doc/edit/master/docs/providers.en.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="providers">Providers<a class="headerlink" href="#providers" title="Permanent link">&para;</a></h1>
+<p>Hub of the Horse transport providers: how Horse chooses what listens on the port, which providers exist, what is built in and what is an external package, and what the defaults are. Horse version: <strong>3.3.16</strong>.</p>
+<p>The code uses the term <em>provider</em> for the <abbr title="Hypertext Transfer Protocol">HTTP</abbr> transport layer (whoever accepts the socket, parses the request, and writes the response). Handlers, routes, and middlewares are the same on any provider: application code does not change when the provider changes.</p>
+<hr />
+<h2 id="the-two-axis-model-the-host-axis">The two-axis model (+ the Host axis)<a class="headerlink" href="#the-two-axis-model-the-host-axis" title="Permanent link">&para;</a></h2>
+<p>Provider selection happens at <strong>compile time</strong>, via defines, in <code>Horse.pas</code>. There are three axes:</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Prefix</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · <strong>Provider</strong></td>
+<td><code>HORSE_PROVIDER_*</code></td>
+<td><abbr title="Hypertext Transfer Protocol">HTTP</abbr> transport library — Indy (Delphi default), <code>fphttpserver</code> (FPC default), CrossSocket, mORMot2, ICS, HttpSys, epoll, IOCP, nghttp2</td>
+</tr>
+<tr>
+<td>B · <strong>Application type</strong></td>
+<td><code>HORSE_APPTYPE_*</code></td>
+<td>binary shape — Console (default), VCL, Daemon, LCL, HTTPApplication</td>
+</tr>
+<tr>
+<td>C · <strong>Host-managed</strong></td>
+<td><code>HORSE_HOST_*</code></td>
+<td>the web server owns the socket — Apache, ISAPI, CGI, FastCGI</td>
+</tr>
+</tbody>
+</table>
+<p>Composition rules:</p>
+<ul>
+<li>Axis C <strong>wins</strong>: when a <code>HORSE_HOST_*</code> is defined, no provider is used — the hosting web server owns the socket.</li>
+<li>Axes A and B compose freely (within what each provider supports — see the matrix below).</li>
+<li>Impossible combinations are compile-time errors (<code>{$MESSAGE FATAL}</code> in <code>Horse.pas</code>): <code>HORSE_PROVIDER_*</code> × <code>HORSE_HOST_*</code>, VCL on FPC, LCL on Delphi, ISAPI on FPC, and <code>HORSE_NOPROVIDER</code> combined with anything else.</li>
+<li><code>HORSE_NOPROVIDER</code> selects the abstract provider (<code>Horse.Provider.Abstract.pas</code>): the core works without listening on a socket (embedded/testing use).</li>
+</ul>
+<p><strong>Defaults when no define is given:</strong></p>
+<ul>
+<li><strong>Delphi</strong>: Indy + Console (<code>Horse.Provider.Console</code>).</li>
+<li><strong>FPC/Lazarus</strong>: <code>fphttpserver</code> + HTTPApplication (<code>Horse.Provider.FPC.HTTPApplication</code>).</li>
+</ul>
+<hr />
+<h2 id="full-catalog">Full catalog<a class="headerlink" href="#full-catalog" title="Permanent link">&para;</a></h2>
+<h3 id="built-in-in-this-repository">Built in (in this repository)<a class="headerlink" href="#built-in-in-this-repository" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Unit</th>
+<th>Define</th>
+<th>Compilers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Indy — Console</strong> (Delphi default)</td>
+<td><code>Horse.Provider.Console</code></td>
+<td><em>(none)</em></td>
+<td>Delphi</td>
+</tr>
+<tr>
+<td><strong>Indy — VCL</strong></td>
+<td><code>Horse.Provider.VCL</code></td>
+<td><code>HORSE_APPTYPE_VCL</code></td>
+<td>Delphi</td>
+</tr>
+<tr>
+<td><strong>Indy — Daemon</strong> (Windows Service / systemd)</td>
+<td><code>Horse.Provider.Daemon</code></td>
+<td><code>HORSE_APPTYPE_DAEMON</code></td>
+<td>Delphi</td>
+</tr>
+<tr>
+<td><strong>Indy — Apache</strong></td>
+<td><code>Horse.Provider.Apache</code></td>
+<td><code>HORSE_HOST_APACHE</code></td>
+<td>Delphi</td>
+</tr>
+<tr>
+<td><strong>Indy — ISAPI</strong></td>
+<td><code>Horse.Provider.ISAPI</code></td>
+<td><code>HORSE_HOST_ISAPI</code></td>
+<td>Delphi</td>
+</tr>
+<tr>
+<td><strong>Indy — CGI</strong></td>
+<td><code>Horse.Provider.CGI</code></td>
+<td><code>HORSE_HOST_CGI</code></td>
+<td>Delphi</td>
+</tr>
+<tr>
+<td><strong>fphttpserver — HTTPApplication</strong> (FPC default)</td>
+<td><code>Horse.Provider.FPC.HTTPApplication</code></td>
+<td><em>(none, FPC)</em></td>
+<td>FPC</td>
+</tr>
+<tr>
+<td><strong>fphttpserver — Daemon</strong></td>
+<td><code>Horse.Provider.FPC.Daemon</code></td>
+<td><code>HORSE_APPTYPE_DAEMON</code></td>
+<td>FPC</td>
+</tr>
+<tr>
+<td><strong>fphttpserver — LCL</strong></td>
+<td><code>Horse.Provider.FPC.LCL</code></td>
+<td><code>HORSE_APPTYPE_LCL</code></td>
+<td>FPC</td>
+</tr>
+<tr>
+<td><strong>fphttpserver — Apache</strong></td>
+<td><code>Horse.Provider.FPC.Apache</code></td>
+<td><code>HORSE_HOST_APACHE</code></td>
+<td>FPC</td>
+</tr>
+<tr>
+<td><strong>fphttpserver — CGI</strong></td>
+<td><code>Horse.Provider.FPC.CGI</code></td>
+<td><code>HORSE_HOST_CGI</code></td>
+<td>FPC</td>
+</tr>
+<tr>
+<td><strong>fphttpserver — FastCGI</strong></td>
+<td><code>Horse.Provider.FPC.FastCGI</code></td>
+<td><code>HORSE_HOST_FCGI</code></td>
+<td>FPC</td>
+</tr>
+<tr>
+<td><strong>HttpSys</strong> (Windows, kernel-mode)</td>
+<td><code>Horse.Provider.HttpSys</code></td>
+<td><code>HORSE_PROVIDER_HTTPSYS</code></td>
+<td>Delphi, FPC</td>
+</tr>
+<tr>
+<td><strong>epoll</strong> (Linux, event loop)</td>
+<td><code>Horse.Provider.Epoll</code></td>
+<td><code>HORSE_PROVIDER_EPOLL</code></td>
+<td>Delphi, FPC</td>
+</tr>
+<tr>
+<td><strong>IOCP</strong> (Windows, completion ports)</td>
+<td><code>Horse.Provider.IOCP</code></td>
+<td><code>HORSE_PROVIDER_IOCP</code></td>
+<td>Delphi, FPC</td>
+</tr>
+<tr>
+<td><strong>gRPC / <abbr title="Hypertext Transfer Protocol">HTTP</abbr>/2 h2c</strong> (native)</td>
+<td><code>Horse.Provider.Grpc</code></td>
+<td><code>HORSE_GRPC</code> / manual registration</td>
+<td>Delphi</td>
+</tr>
+<tr>
+<td>Abstract / base</td>
+<td><code>Horse.Provider.Abstract</code></td>
+<td><code>HORSE_NOPROVIDER</code></td>
+<td>Delphi, FPC</td>
+</tr>
+</tbody>
+</table>
+<p>HttpSys, epoll, and IOCP have their own pages: <a href="httpsys/">HttpSys</a>, <a href="epoll/">epoll</a>, <a href="iocp/">IOCP</a>. The gRPC provider is in <a href="../api/grpc/">gRPC</a>.</p>
+<h3 id="external-packages-not-in-this-repository">External packages (not in this repository)<a class="headerlink" href="#external-packages-not-in-this-repository" title="Permanent link">&para;</a></h3>
+<p>These providers live in separate repositories and must be installed (Boss) before defining the corresponding <code>HORSE_PROVIDER_*</code>. They have no page of their own in this documentation.</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Package</th>
+<th>Define</th>
+<th>Compilers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CrossSocket</strong></td>
+<td><code>freitasjca/horse-provider-crosssocket</code></td>
+<td><code>HORSE_PROVIDER_CROSSSOCKET</code></td>
+<td>Delphi, FPC</td>
+</tr>
+<tr>
+<td><strong>mORMot2</strong></td>
+<td><code>freitasjca/horse-provider-mormot</code></td>
+<td><code>HORSE_PROVIDER_MORMOT</code></td>
+<td>Delphi, FPC</td>
+</tr>
+<tr>
+<td><strong>ICS</strong> (OverbyteICS V9.x)</td>
+<td><code>freitasjca/horse-provider-ics</code></td>
+<td><code>HORSE_PROVIDER_ICS</code></td>
+<td>Delphi, Windows</td>
+</tr>
+<tr>
+<td><strong>nghttp2</strong> (<abbr title="Hypertext Transfer Protocol">HTTP</abbr>/2 + gRPC, <code>libnghttp2</code> ≥ 1.59 at runtime)</td>
+<td><code>freitasjca/horse-provider-nghttp2</code></td>
+<td><code>HORSE_PROVIDER_NGHTTP2</code></td>
+<td>Delphi, FPC</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li><strong>ICS is Delphi/Windows only</strong> (ICS V9.x); selecting <code>HORSE_PROVIDER_ICS</code> under FPC is a compile-time error (<code>FATAL</code>). ICS V10 is not supported at the moment.</li>
+<li>CrossSocket and mORMot2 ship cross-product units per application type (e.g. <code>Horse.Provider.CrossSocket.VCL</code>, <code>Horse.Provider.Mormot.FPC.LCL</code>); see the matrix below.</li>
+<li>The native gRPC provider (<code>Horse.Provider.Grpc</code>) does not depend on nghttp2; nghttp2 is an alternative external provider for <abbr title="Hypertext Transfer Protocol">HTTP</abbr>/2 + gRPC.</li>
+</ul>
+<hr />
+<h2 id="defines-new-names-and-legacy-aliases">Defines: new names and legacy aliases<a class="headerlink" href="#defines-new-names-and-legacy-aliases" title="Permanent link">&para;</a></h2>
+<p>The new defines use three explicit namespaces. The legacy aliases keep working — <code>Horse.pas</code> translates them to the new ones at the top of the file.</p>
+<table>
+<thead>
+<tr>
+<th>New define</th>
+<th>Legacy alias</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HORSE_PROVIDER_CROSSSOCKET</code></td>
+<td><code>HORSE_CROSSSOCKET</code></td>
+<td>CrossSocket</td>
+</tr>
+<tr>
+<td><code>HORSE_PROVIDER_MORMOT</code></td>
+<td>—</td>
+<td>mORMot2</td>
+</tr>
+<tr>
+<td><code>HORSE_PROVIDER_ICS</code></td>
+<td>—</td>
+<td>ICS</td>
+</tr>
+<tr>
+<td><code>HORSE_PROVIDER_HTTPSYS</code></td>
+<td>—</td>
+<td>HttpSys</td>
+</tr>
+<tr>
+<td><code>HORSE_PROVIDER_EPOLL</code></td>
+<td>—</td>
+<td>epoll</td>
+</tr>
+<tr>
+<td><code>HORSE_PROVIDER_IOCP</code></td>
+<td>—</td>
+<td>IOCP</td>
+</tr>
+<tr>
+<td><code>HORSE_PROVIDER_NGHTTP2</code></td>
+<td><code>HORSE_NGHTTP2</code></td>
+<td>nghttp2</td>
+</tr>
+<tr>
+<td><code>HORSE_APPTYPE_VCL</code></td>
+<td><code>HORSE_VCL</code></td>
+<td>VCL</td>
+</tr>
+<tr>
+<td><code>HORSE_APPTYPE_DAEMON</code></td>
+<td><code>HORSE_DAEMON</code></td>
+<td>Daemon</td>
+</tr>
+<tr>
+<td><code>HORSE_APPTYPE_LCL</code></td>
+<td><code>HORSE_LCL</code></td>
+<td>LCL</td>
+</tr>
+<tr>
+<td><code>HORSE_HOST_APACHE</code></td>
+<td><code>HORSE_APACHE</code></td>
+<td>Apache</td>
+</tr>
+<tr>
+<td><code>HORSE_HOST_ISAPI</code></td>
+<td><code>HORSE_ISAPI</code></td>
+<td>ISAPI</td>
+</tr>
+<tr>
+<td><code>HORSE_HOST_CGI</code></td>
+<td><code>HORSE_CGI</code></td>
+<td>CGI</td>
+</tr>
+<tr>
+<td><code>HORSE_HOST_FCGI</code></td>
+<td><code>HORSE_FCGI</code></td>
+<td>FastCGI</td>
+</tr>
+<tr>
+<td><code>HORSE_GRPC</code></td>
+<td>—</td>
+<td>gRPC (manual registration via <code>THorseGrpcProvider</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Example — a common combination: async Console with CrossSocket: define <code>HORSE_PROVIDER_CROSSSOCKET</code>. VCL with CrossSocket: <code>HORSE_PROVIDER_CROSSSOCKET</code> + <code>HORSE_APPTYPE_VCL</code>. Linux daemon with mORMot2 on FPC: <code>HORSE_PROVIDER_MORMOT</code> + <code>HORSE_APPTYPE_DAEMON</code>.</p>
+<hr />
+<h2 id="compatibility-matrix">Compatibility matrix<a class="headerlink" href="#compatibility-matrix" title="Permanent link">&para;</a></h2>
+<p>Provider × Application type. ✔ = supported and expressible with the current defines. ❌ = architecturally impossible. n/a = meaningless combination.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: center;">Console (D)</th>
+<th style="text-align: center;">VCL (D)</th>
+<th style="text-align: center;">Daemon (D)</th>
+<th style="text-align: center;">Daemon (FPC)</th>
+<th style="text-align: center;">LCL (FPC)</th>
+<th style="text-align: center;">HTTPApplication (FPC)</th>
+<th style="text-align: center;">Apache</th>
+<th style="text-align: center;">ISAPI</th>
+<th style="text-align: center;">CGI</th>
+<th style="text-align: center;">FCGI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Indy</strong> <em>(Delphi default)</em></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+</tr>
+<tr>
+<td><strong>fphttpserver</strong> <em>(FPC default)</em></td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+</tr>
+<tr>
+<td><strong>CrossSocket</strong></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td><strong>mORMot2</strong></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td><strong>ICS</strong> <em>(Delphi, Windows, ICS V9.x)</em></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td><strong>HttpSys</strong> <em>(Windows, built-in)</em></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td><strong>epoll</strong> <em>(Linux, built-in)</em></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td><strong>IOCP</strong> <em>(Windows, built-in)</em></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td><em>Host-managed</em> (Apache/ISAPI/CGI/FCGI)</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">n/a</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+</tr>
+</tbody>
+</table>
+<p>Notes on the matrix:</p>
+<ul>
+<li><strong>epoll and IOCP do not appear in the core's <code>doc/providers.md</code> matrix</strong> — the rows were added here from the selection in <code>Horse.pas</code>: the three built-in transport providers (HttpSys, epoll, IOCP) are selected directly by their define, with no cross-product units per application type. The application-type define does not change the transport on these providers.</li>
+<li><strong>❌</strong>: Apache/ISAPI/CGI/FCGI own the socket; an async self-hosted transport cannot coexist with them. <code>Horse.pas</code> enforces this at compile time.</li>
+<li><strong>n/a</strong>: Indy does not run on FPC; <code>fphttpserver</code> does not run on Delphi; host-managed types do not use a self-hosted provider; self-hosted types do not run under a host's lifecycle.</li>
+<li>CrossSocket and mORMot2 have cross-product units per application type (e.g. <code>Horse.Provider.CrossSocket.VCL</code>, <code>Horse.Provider.Mormot.FPC.Daemon</code>); that is why every self-hosted cell is ✔.</li>
+</ul>
+<hr />
+<h2 id="thorsecrosssocketconfig-and-listenwithconfig">THorseCrossSocketConfig and ListenWithConfig<a class="headerlink" href="#thorsecrosssocketconfig-and-listenwithconfig" title="Permanent link">&para;</a></h2>
+<p>Shared provider configuration, in <code>Horse.Provider.Config.pas</code>. It is the contract of <code>ListenWithConfig</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="k">procedure</span><span class="w"> </span><span class="nc">THorseProviderAbstract</span><span class="o">.</span><span class="nf">ListenWithConfig</span><span class="p">(</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">APort</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="o">;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AConfig</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCrossSocketConfig</span><span class="p">)</span><span class="o">;</span><span class="w"> </span><span class="kp">virtual</span><span class="o">;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">THorseCrossSocketConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">record</span>
+<span class="w">  </span><span class="n">IoThreads</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="o">;</span>
+<span class="w">  </span><span class="n">KeepAliveTimeout</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="o">;</span>
+<span class="w">  </span><span class="n">ReadTimeout</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="o">;</span>
+<span class="w">  </span><span class="n">DrainTimeoutMs</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="o">;</span>
+<span class="w">  </span><span class="n">MaxHeaderSize</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="o">;</span>
+<span class="w">  </span><span class="n">MaxBodySize</span><span class="o">:</span><span class="w"> </span><span class="kt">Int64</span><span class="o">;</span>
+<span class="w">  </span><span class="n">MaxConnections</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="o">;</span>
+<span class="w">  </span><span class="n">Compressible</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+<span class="w">  </span><span class="n">MinCompressSize</span><span class="o">:</span><span class="w"> </span><span class="kt">Int64</span><span class="o">;</span>
+<span class="w">  </span><span class="n">SSLEnabled</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+<span class="w">  </span><span class="n">SSLCertFile</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="w">  </span><span class="n">SSLKeyFile</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="w">  </span><span class="n">SSLKeyPassword</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="w">  </span><span class="n">SSLCACertFile</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="w">  </span><span class="n">SSLVerifyPeer</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+<span class="w">  </span><span class="n">SSLCipherList</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="w">  </span><span class="n">SSLCipherSuitesTLS13</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="w">  </span><span class="n">SSLMinVersion</span><span class="o">:</span><span class="w"> </span><span class="n">THorseTlsMinVersion</span><span class="o">;</span>
+<span class="w">  </span><span class="k">class</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="nf">Default</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCrossSocketConfig</span><span class="o">;</span><span class="w"> </span><span class="n">static</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+
+<span class="n">THorseTlsMinVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">htvDefault</span><span class="o">,</span><span class="w"> </span><span class="n">htvTLS12</span><span class="o">,</span><span class="w"> </span><span class="n">htvTLS13</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<p>Defaults of <code>THorseCrossSocketConfig.Default</code> — <strong>validated at runtime with FPC 3.2.2</strong> during this rewrite:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IoThreads</code></td>
+<td><code>0</code></td>
+<td>0 = the library picks (CPU count)</td>
+</tr>
+<tr>
+<td><code>KeepAliveTimeout</code></td>
+<td><code>30</code> (s)</td>
+<td>reserved on built-in providers</td>
+</tr>
+<tr>
+<td><code>ReadTimeout</code></td>
+<td><code>20</code> (s)</td>
+<td>reserved on built-in providers</td>
+</tr>
+<tr>
+<td><code>DrainTimeoutMs</code></td>
+<td><code>5000</code> (ms)</td>
+<td>drain time on shutdown</td>
+</tr>
+<tr>
+<td><code>MaxHeaderSize</code></td>
+<td><code>8192</code> (8 KB)</td>
+<td>same as the nginx default</td>
+</tr>
+<tr>
+<td><code>MaxBodySize</code></td>
+<td><code>4194304</code> (4 MB)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>MaxConnections</code></td>
+<td><code>10000</code></td>
+<td>reserved on built-in providers</td>
+</tr>
+<tr>
+<td><code>Compressible</code></td>
+<td><code>False</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>MinCompressSize</code></td>
+<td><code>512</code> (bytes)</td>
+<td>only compresses above this size</td>
+</tr>
+<tr>
+<td><code>SSLEnabled</code></td>
+<td><code>False</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>SSLCertFile</code> / <code>SSLKeyFile</code> / <code>SSLKeyPassword</code> / <code>SSLCACertFile</code></td>
+<td><code>''</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>SSLVerifyPeer</code></td>
+<td><code>False</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>SSLCipherList</code></td>
+<td><code>''</code></td>
+<td>TLS ≤ 1.2 ciphers</td>
+</tr>
+<tr>
+<td><code>SSLCipherSuitesTLS13</code></td>
+<td><code>''</code></td>
+<td>TLS 1.3 cipher suites, exact names</td>
+</tr>
+<tr>
+<td><code>SSLMinVersion</code></td>
+<td><code>htvDefault</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Usage:</p>
+<div class="highlight"><pre><span></span><code><span class="k">var</span>
+<span class="w">  </span><span class="n">LConfig</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCrossSocketConfig</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="n">LConfig</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">THorseCrossSocketConfig</span><span class="o">.</span><span class="kp">Default</span><span class="o">;</span>
+<span class="w">  </span><span class="n">LConfig</span><span class="o">.</span><span class="n">MaxBodySize</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="o">;</span><span class="w"> </span><span class="c1">// 16 MB</span>
+<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">ListenWithConfig</span><span class="p">(</span><span class="mi">9000</span><span class="o">,</span><span class="w"> </span><span class="n">LConfig</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+</code></pre></div>
+<h3 id="tls-in-listenwithconfig-fail-fast-rejection">TLS in ListenWithConfig (fail-fast rejection)<a class="headerlink" href="#tls-in-listenwithconfig-fail-fast-rejection" title="Permanent link">&para;</a></h3>
+<p><strong>Built-in providers reject non-default TLS values in <code>ListenWithConfig</code> before opening the listener</strong>: if <code>SSLEnabled</code> is <code>True</code> or any <code>SSL*</code> field is set, the provider raises instead of serving weaker <abbr title="Hypertext Transfer Protocol">HTTP</abbr>. This is a documented compatibility change in the core: TLS on built-in providers only exists on Indy (via <code>THorse.IOHandleSSL</code>, below) — the other providers serve plain <abbr title="Hypertext Transfer Protocol">HTTP</abbr> and expect TLS termination at the reverse proxy. See <a href="../guide/ssl-tls/">HTTPS and TLS</a>.</p>
+<hr />
+<h2 id="thorseiohandlessl-indy-delphi">THorse.IOHandleSSL (Indy, Delphi)<a class="headerlink" href="#thorseiohandlessl-indy-delphi" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Horse.Provider.Console.pas — Indy provider only (Delphi)</span>
+<span class="k">class</span><span class="w"> </span><span class="k">property</span><span class="w"> </span><span class="py">IOHandleSSL</span><span class="o">:</span><span class="w"> </span><span class="n">IHorseProviderIOHandleSSL</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetIOHandleSSL</span><span class="w"> </span><span class="kp">write</span><span class="w"> </span><span class="nf">SetIOHandleSSL</span><span class="o">;</span>
+</code></pre></div>
+<p>Fluent TLS configuration for Indy, in <code>Horse.Provider.IOHandleSSL.Contract.pas</code>. Each method has a getter and a fluent setter:</p>
+<div class="highlight"><pre><span></span><code><span class="n">IHorseProviderIOHandleSSL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">interface</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">Active</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">Active</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">IHorseProviderIOHandleSSL</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">CertFile</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">CertFile</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">IHorseProviderIOHandleSSL</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">RootCertFile</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">RootCertFile</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">IHorseProviderIOHandleSSL</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">KeyFile</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">KeyFile</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">IHorseProviderIOHandleSSL</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">Method</span><span class="o">:</span><span class="w"> </span><span class="n">TIdSSLVersion</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">Method</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="n">TIdSSLVersion</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">IHorseProviderIOHandleSSL</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">SSLVersions</span><span class="o">:</span><span class="w"> </span><span class="n">TIdSSLVersions</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">SSLVersions</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="n">TIdSSLVersions</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">IHorseProviderIOHandleSSL</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">DHParamsFile</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">DHParamsFile</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">IHorseProviderIOHandleSSL</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">CipherList</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">CipherList</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">IHorseProviderIOHandleSSL</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">OnGetPassword</span><span class="o">:</span><span class="w"> </span><span class="n">TPasswordEvent</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">OnGetPassword</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="n">TPasswordEvent</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">IHorseProviderIOHandleSSL</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+</code></pre></div>
+<p><strong>Default: TLS 1.2</strong> — <code>Method = sslvTLSv1_2</code> and <code>SSLVersions = [sslvTLSv1_2]</code> (Indy used to inherit TLS 1.0). Rules:</p>
+<ul>
+<li><code>Method</code> and <code>SSLVersions</code> configure the same IOHandler: <strong>the last setter called wins</strong>.</li>
+<li><code>sslvSSLv23</code> <strong>is not TLS 1.3</strong> — it is OpenSSL's "automatic negotiation" mode.</li>
+<li>The stock <code>IdSSLOpenSSL</code> tops out at TLS 1.2.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">THorse</span><span class="o">.</span><span class="n">IOHandleSSL</span>
+<span class="w">  </span><span class="o">.</span><span class="n">CertFile</span><span class="p">(</span><span class="s">'server.crt'</span><span class="p">)</span>
+<span class="w">  </span><span class="o">.</span><span class="n">KeyFile</span><span class="p">(</span><span class="s">'server.key'</span><span class="p">)</span>
+<span class="w">  </span><span class="o">.</span><span class="n">SSLVersions</span><span class="p">([</span><span class="n">sslvTLSv1_2</span><span class="p">])</span><span class="o">;</span>
+<span class="n">THorse</span><span class="o">.</span><span class="n">Listen</span><span class="p">(</span><span class="mi">9000</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<p><code>THorse.IOHandleSSL</code> only exists on the Indy provider (Delphi). There is no equivalent on the epoll, IOCP, HttpSys, or <code>fphttpserver</code> providers — for HTTPS on those, use a reverse proxy (Nginx/Caddy) or the CrossSocket/ICS providers. The full guide is <a href="../guide/ssl-tls/">HTTPS and TLS</a>.</p>
+<hr />
+<h2 id="indy-defaults-consolevcldaemon">Indy defaults (Console/VCL/Daemon)<a class="headerlink" href="#indy-defaults-consolevcldaemon" title="Permanent link">&para;</a></h2>
+<p>Class properties of the Indy provider (<code>Horse.Provider.Abstract.pas</code> and <code>Horse.Provider.Console.pas</code>). Set them <strong>before</strong> <code>Listen</code>; a value you set wins over the default.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>THorse.MaxConnections</code></td>
+<td><code>1024</code></td>
+<td>WebBroker module-pool ceiling (WebBroker's default is 32; 1024 avoids <abbr title="Hypertext Transfer Protocol">HTTP</abbr> 500 under keep-alive + concurrency)</td>
+</tr>
+<tr>
+<td><code>THorse.ListenQueue</code></td>
+<td><code>511</code></td>
+<td>listen backlog (the OS clamps it to <code>net.core.somaxconn</code> / <code>SOMAXCONN</code>)</td>
+</tr>
+<tr>
+<td><code>THorse.ReadTimeout</code></td>
+<td><code>0</code> (ms)</td>
+<td>0 = no timeout (blocks indefinitely); e.g. <code>10000</code> = 10 s</td>
+</tr>
+<tr>
+<td><code>THorse.KeepConnectionAlive</code></td>
+<td>—</td>
+<td>controls keep-alive on Indy</td>
+</tr>
+<tr>
+<td><code>THorse.Host</code></td>
+<td><code>'0.0.0.0'</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>THorse.Port</code></td>
+<td><code>9000</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="n">THorse</span><span class="o">.</span><span class="n">MaxConnections</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">4096</span><span class="o">;</span><span class="w">   </span><span class="c1">// optional — overrides the 1024 default</span>
+<span class="n">THorse</span><span class="o">.</span><span class="n">ListenQueue</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span><span class="mi">1024</span><span class="o">;</span><span class="w">   </span><span class="c1">// optional — overrides the 511 default</span>
+<span class="n">THorse</span><span class="o">.</span><span class="n">ReadTimeout</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span><span class="mi">10000</span><span class="o">;</span><span class="w">  </span><span class="c1">// optional — 10 seconds per read</span>
+<span class="n">THorse</span><span class="o">.</span><span class="n">Listen</span><span class="p">(</span><span class="mi">9000</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<p>These settings apply <strong>only to the self-hosted Indy providers</strong> (Console/Daemon/VCL). Other providers have their own mechanisms (or none).</p>
+<h3 id="tcp_nodelay">TCP_NODELAY<a class="headerlink" href="#tcp_nodelay" title="Permanent link">&para;</a></h3>
+<p>Every self-hosted provider disables Nagle's algorithm (<code>TCP_NODELAY</code>) on each accepted connection — on Indy, via <code>AContext.Binding.UseNagle := False</code> in <code>OnConnect</code>. Without it, on Linux loopback the small request/response ping-pong collides with the kernel's ~40 ms delayed-ACK timer and throughput gets stuck at ~44 ms/request. The <code>fphttpserver</code> family and host-managed types are <strong>not</strong> changed: <code>fphttpserver</code> exposes no clean per-connection hook, and on host-managed types the front web server owns the Nagle policy.</p>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../api/grpc/" class="md-footer__link md-footer__link--prev" aria-label="Previous: gRPC">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                gRPC
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="epoll/" class="md-footer__link md-footer__link--next" aria-label="Next: epoll Provider (Linux)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                epoll Provider (Linux)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; HashLoad
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://t.me/hashload" target="_blank" rel="noopener" title="t.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.youtube.com/channel/UCl4IApn7H4mZ1V-nmNijL6A" target="_blank" rel="noopener" title="www.youtube.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://discord.gg/VBBPhv6m" target="_blank" rel="noopener" title="discord.gg" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "header.autohide", "search.suggest", "search.highlight", "content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

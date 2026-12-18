@@ -1,339 +1,773 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
-        <loc>None./</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="None"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/"/>
     </url>
     <url>
-        <loc>None%23%20Diagramas/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/ai-skills/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="None%23%20Diagramas/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/%23%20Diagramas/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/ai-skills/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/ai-skills/"/>
     </url>
     <url>
-        <loc>Nonebasic-routing/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/basic-routing/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonebasic-routing/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/basic-routing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/basic-routing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/basic-routing/"/>
     </url>
     <url>
-        <loc>Nonefaq/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/faq/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonefaq/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/faq/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/faq/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/faq/"/>
     </url>
     <url>
-        <loc>Noneguidelines/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guidelines/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Noneguidelines/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/guidelines/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guidelines/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guidelines/"/>
     </url>
     <url>
-        <loc>Nonehello-world/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/hello-world/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonehello-world/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/hello-world/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/hello-world/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/hello-world/"/>
     </url>
     <url>
-        <loc>Noneinstallation/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/installation/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Noneinstallation/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/installation/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/installation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/installation/"/>
     </url>
     <url>
-        <loc>Nonemissing-translations/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/providers/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemissing-translations/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/missing-translations/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/providers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/providers/"/>
     </url>
     <url>
-        <loc>Nonerouting/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/routing/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonerouting/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/routing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/routing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/routing/"/>
     </url>
     <url>
-        <loc>Nonestatic-files/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/static-files/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonestatic-files/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/static-files/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/static-files/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/static-files/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/basic-auth/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/errors/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/basic-auth/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/basic-auth/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/errors/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/errors/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/handle-exception/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/grpc/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/handle-exception/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/handle-exception/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/grpc/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/grpc/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/horse-compression/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/instance/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-compression/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-compression/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/instance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/instance/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/horse-cors/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/internals/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-cors/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-cors/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/internals/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/internals/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/horse-jwt/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/params/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-jwt/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-jwt/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/params/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/params/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/jhonson/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/request/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/jhonson/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/jhonson/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/request/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/request/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/middlewares/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/response/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/middlewares/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/response/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/response/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/octet-stream/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/routing/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/octet-stream/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/octet-stream/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/routing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/routing/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/swagdoc/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/streaming/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/swagdoc/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/swagdoc/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/streaming/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/streaming/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/using-middlewares/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/thorse/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/using-middlewares/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/using-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/thorse/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/thorse/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/writing-middlewares/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/api/websocket/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/writing-middlewares/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/writing-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/websocket/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/websocket/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/horse-logger/how-to-use/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/architecture-patterns/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-logger/how-to-use/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-logger/how-to-use/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/architecture-patterns/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/architecture-patterns/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/horse-logger/providers/console/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/compiler-support/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-logger/providers/console/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-logger/providers/console/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/compiler-support/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/compiler-support/"/>
     </url>
     <url>
-        <loc>Nonemiddlewares/horse-logger/providers/file/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/database-pooling/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-logger/providers/file/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-logger/providers/file/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/database-pooling/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/database-pooling/"/>
     </url>
     <url>
-        <loc>Noneen/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/dependency-injection/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="None"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/dependency-injection/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/dependency-injection/"/>
     </url>
     <url>
-        <loc>Noneen/%23%20Diagramas/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/deployment/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/%23%20Diagramas/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="None%23%20Diagramas/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/deployment/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/deployment/"/>
     </url>
     <url>
-        <loc>Noneen/basic-routing/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/graceful-shutdown/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/basic-routing/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonebasic-routing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/graceful-shutdown/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/graceful-shutdown/"/>
     </url>
     <url>
-        <loc>Noneen/faq/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/lifecycle-hooks/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/faq/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonefaq/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/lifecycle-hooks/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/lifecycle-hooks/"/>
     </url>
     <url>
-        <loc>Noneen/guidelines/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/memory-buffer-pool/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/guidelines/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Noneguidelines/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/memory-buffer-pool/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/memory-buffer-pool/"/>
     </url>
     <url>
-        <loc>Noneen/hello-world/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/multi-instance/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/hello-world/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonehello-world/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/multi-instance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/multi-instance/"/>
     </url>
     <url>
-        <loc>Noneen/installation/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/request-response/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/installation/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Noneinstallation/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/request-response/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/request-response/"/>
     </url>
     <url>
-        <loc>Noneen/missing-translations/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/security-auth/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/missing-translations/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemissing-translations/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/security-auth/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/security-auth/"/>
     </url>
     <url>
-        <loc>Noneen/routing/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/ssl-tls/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/routing/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonerouting/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/ssl-tls/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/ssl-tls/"/>
     </url>
     <url>
-        <loc>Noneen/static-files/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/streaming/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/static-files/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonestatic-files/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/streaming/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/streaming/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/basic-auth/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/telemetry/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/basic-auth/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/basic-auth/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/telemetry/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/telemetry/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/handle-exception/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/guide/websocket/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/handle-exception/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/handle-exception/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/websocket/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/websocket/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/horse-compression/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/basic-auth/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-compression/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-compression/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/basic-auth/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/basic-auth/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/horse-cors/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/handle-exception/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-cors/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-cors/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/handle-exception/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/handle-exception/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/horse-jwt/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/horse-compression/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-jwt/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-jwt/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-compression/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-compression/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/jhonson/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/horse-cors/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/jhonson/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/jhonson/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-cors/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-cors/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/middlewares/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/horse-jwt/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/middlewares/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-jwt/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-jwt/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/octet-stream/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/horse-wizard/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/octet-stream/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/octet-stream/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-wizard/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-wizard/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/swagdoc/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/jhonson/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/swagdoc/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/swagdoc/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/jhonson/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/jhonson/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/using-middlewares/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/middlewares/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/using-middlewares/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/using-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/middlewares/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/writing-middlewares/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/octet-stream/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/writing-middlewares/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/writing-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/octet-stream/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/octet-stream/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/horse-logger/how-to-use/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/response-cache/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-logger/how-to-use/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-logger/how-to-use/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/response-cache/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/response-cache/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/horse-logger/providers/console/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/swagdoc/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-logger/providers/console/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-logger/providers/console/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/swagdoc/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/swagdoc/"/>
     </url>
     <url>
-        <loc>Noneen/middlewares/horse-logger/providers/file/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <loc>https://hashload.github.io/horse-doc/middlewares/using-middlewares/</loc>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Noneen/middlewares/horse-logger/providers/file/"/>
-        <xhtml:link rel="alternate" hreflang="pt" href="Nonemiddlewares/horse-logger/providers/file/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/using-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/using-middlewares/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/middlewares/writing-middlewares/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/writing-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/writing-middlewares/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/middlewares/horse-logger/how-to-use/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-logger/how-to-use/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-logger/how-to-use/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/middlewares/horse-logger/providers/console/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-logger/providers/console/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-logger/providers/console/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/middlewares/horse-logger/providers/file/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-logger/providers/file/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-logger/providers/file/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/providers/epoll/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/providers/epoll/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/providers/epoll/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/providers/httpsys/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/providers/httpsys/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/providers/httpsys/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/providers/iocp/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/providers/iocp/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/providers/iocp/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/ai-skills/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/ai-skills/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/ai-skills/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/basic-routing/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/basic-routing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/basic-routing/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/faq/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/faq/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/faq/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guidelines/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guidelines/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guidelines/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/hello-world/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/hello-world/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/hello-world/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/installation/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/installation/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/installation/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/providers/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/providers/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/providers/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/routing/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/routing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/routing/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/static-files/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/static-files/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/static-files/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/errors/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/errors/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/errors/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/grpc/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/grpc/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/grpc/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/instance/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/instance/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/instance/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/internals/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/internals/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/internals/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/params/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/params/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/params/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/request/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/request/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/request/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/response/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/response/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/response/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/routing/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/routing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/routing/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/streaming/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/streaming/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/streaming/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/thorse/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/thorse/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/thorse/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/api/websocket/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/api/websocket/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/api/websocket/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/architecture-patterns/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/architecture-patterns/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/architecture-patterns/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/compiler-support/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/compiler-support/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/compiler-support/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/database-pooling/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/database-pooling/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/database-pooling/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/dependency-injection/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/dependency-injection/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/dependency-injection/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/deployment/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/deployment/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/deployment/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/graceful-shutdown/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/graceful-shutdown/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/graceful-shutdown/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/lifecycle-hooks/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/lifecycle-hooks/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/lifecycle-hooks/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/memory-buffer-pool/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/memory-buffer-pool/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/memory-buffer-pool/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/multi-instance/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/multi-instance/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/multi-instance/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/request-response/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/request-response/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/request-response/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/security-auth/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/security-auth/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/security-auth/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/ssl-tls/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/ssl-tls/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/ssl-tls/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/streaming/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/streaming/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/streaming/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/telemetry/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/telemetry/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/telemetry/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/guide/websocket/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/guide/websocket/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/guide/websocket/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/basic-auth/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/basic-auth/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/basic-auth/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/handle-exception/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/handle-exception/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/handle-exception/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/horse-compression/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-compression/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-compression/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/horse-cors/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-cors/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-cors/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/horse-jwt/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-jwt/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-jwt/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/horse-wizard/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-wizard/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-wizard/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/jhonson/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/jhonson/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/jhonson/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/middlewares/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/middlewares/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/octet-stream/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/octet-stream/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/octet-stream/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/response-cache/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/response-cache/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/response-cache/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/swagdoc/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/swagdoc/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/swagdoc/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/using-middlewares/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/using-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/using-middlewares/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/writing-middlewares/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/writing-middlewares/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/writing-middlewares/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/horse-logger/how-to-use/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-logger/how-to-use/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-logger/how-to-use/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/horse-logger/providers/console/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-logger/providers/console/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-logger/providers/console/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/middlewares/horse-logger/providers/file/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/middlewares/horse-logger/providers/file/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/middlewares/horse-logger/providers/file/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/providers/epoll/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/providers/epoll/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/providers/epoll/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/providers/httpsys/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/providers/httpsys/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/providers/httpsys/"/>
+    </url>
+    <url>
+        <loc>https://hashload.github.io/horse-doc/en/providers/iocp/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://hashload.github.io/horse-doc/en/providers/iocp/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://hashload.github.io/horse-doc/providers/iocp/"/>
     </url>
 </urlset>

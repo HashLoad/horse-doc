@@ -1,0 +1,3868 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Horse web framework, an Express inspired web framework for Delphi. Designed to ease things up for fast development in a minimalist way and with high performance.">
+      
+      
+      
+        <link rel="canonical" href="https://hashload.github.io/horse-doc/en/api/params/">
+      
+      
+        <link rel="prev" href="../errors/">
+      
+      
+        <link rel="next" href="../instance/">
+      
+      
+        
+          <link rel="alternate" href="../../../api/params/" hreflang="pt">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/horse.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Parameters, Cookies and Sessions - Horse</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#parameters-cookies-and-sessions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="Horse" class="md-header__button md-logo" aria-label="Horse" data-md-component="logo">
+      
+  <img src="../../../assets/horse.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Horse
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Parameters, Cookies and Sessions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../api/params/" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/HashLoad/horse" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    HashLoad/horse
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Welcome
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../routing/" class="md-tabs__link">
+          
+  
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../thorse/" class="md-tabs__link">
+          
+  
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../middlewares/middlewares/" class="md-tabs__link">
+          
+  
+  
+  Middlewares
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Frequently asked questions
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guidelines/" class="md-tabs__link">
+          
+  
+  
+  Community
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Horse" class="md-nav__button md-logo" aria-label="Horse" data-md-component="logo">
+      
+  <img src="../../../assets/horse.png" alt="logo">
+
+    </a>
+    Horse
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/HashLoad/horse" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    HashLoad/horse
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hello-world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello world!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic-routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/request-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request and response
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming (NDJSON and SSE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../static-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Static files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/lifecycle-hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/dependency-injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependency injection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/graceful-shutdown/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graceful shutdown
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/multi-instance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple instances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/compiler-support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compiler support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/security-auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security and authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/ssl-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS and TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/architecture-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/database-pooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database connection pooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/memory-buffer-pool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory buffer pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../thorse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorseRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorseResponse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Router, groups and routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors and HTTP status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameters, Cookies and Sessions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameters, Cookies and Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thorsecoreparam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseCoreParam
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="THorseCoreParam">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Items[]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trygetvalue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TryGetValue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Field
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#containskey-containsvalue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ContainsKey / ContainsValue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toarray-count-content-dictionary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ToArray / Count / Content / Dictionary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#addstream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AddStream
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thorsecoreparamfield" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseCoreParamField
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="THorseCoreParamField">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#missing-field-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing-field rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#converters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Converters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asstream-multipart-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AsStream (multipart upload)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#savetofile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SaveToFile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lhsbrackets-bracket-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LhsBrackets — bracket variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#members-that-are-not-part-of-the-public-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Members that are not part of the public API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thorsecookie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseCookie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="THorseCookie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expires-utc-imf-fixdate-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expires — UTC, IMF-fixdate format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maxage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MaxAge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toheadervalue-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ToHeaderValue / State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation-rfc-6265" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation (RFC 6265)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-provider-and-per-compiler-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-provider and per-compiler limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thorsesessions-reqsessions-and-reqsessiont" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseSessions, Req.Sessions and Req.Session\&lt;T>
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="THorseSessions, Req.Sessions and Req.Session\&lt;T&gt;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#thorsesessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseSessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reqsessiont-single-slot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Req.Session\&lt;T> (single slot)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorseInstance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket (API)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming (API)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/epoll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    epoll Provider (Linux)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/iocp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IOCP Provider (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/httpsys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HttpSys Provider (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals and Advanced Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Middlewares
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Middlewares
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/middlewares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Middlewares in Horse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/using-middlewares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using middlewares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/writing-middlewares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing middlewares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official Middlewares
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Official Middlewares
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/jhonson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jhonson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/horse-jwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/horse-cors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse CORS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/octet-stream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Octet Stream
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/basic-auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/horse-compression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/handle-exception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handle Exception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4_8" id="__nav_5_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse Logger
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Horse Logger
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/horse-logger/how-to-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse Logger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4_8_2" id="__nav_5_4_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_4_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/horse-logger/providers/console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/horse-logger/providers/file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/response-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Response Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/horse-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse Wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community Middlewares
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community Middlewares
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/swagdoc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SwagDoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequently asked questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI agents and skills
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#thorsecoreparam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseCoreParam
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="THorseCoreParam">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Items[]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trygetvalue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TryGetValue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Field
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#containskey-containsvalue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ContainsKey / ContainsValue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toarray-count-content-dictionary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ToArray / Count / Content / Dictionary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#addstream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AddStream
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thorsecoreparamfield" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseCoreParamField
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="THorseCoreParamField">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#missing-field-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing-field rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#converters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Converters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asstream-multipart-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AsStream (multipart upload)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#savetofile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SaveToFile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lhsbrackets-bracket-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LhsBrackets — bracket variants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#members-that-are-not-part-of-the-public-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Members that are not part of the public API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thorsecookie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseCookie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="THorseCookie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expires-utc-imf-fixdate-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expires — UTC, IMF-fixdate format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maxage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MaxAge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toheadervalue-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ToHeaderValue / State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation-rfc-6265" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation (RFC 6265)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-provider-and-per-compiler-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-provider and per-compiler limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thorsesessions-reqsessions-and-reqsessiont" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseSessions, Req.Sessions and Req.Session\&lt;T>
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="THorseSessions, Req.Sessions and Req.Session\&lt;T&gt;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#thorsesessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        THorseSessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reqsessiont-single-slot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Req.Session\&lt;T> (single slot)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/HashLoad/horse-doc/edit/master/docs/api/params.en.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="parameters-cookies-and-sessions">Parameters, Cookies and Sessions<a class="headerlink" href="#parameters-cookies-and-sessions" title="Permanent link">&para;</a></h1>
+<p>Normative reference for the types used to read request parameters, work with typed cookies, and keep per-request state. Horse version: <strong>3.3.16</strong>.</p>
+<p>The types on this page live in three units:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>THorseCoreParam</code>, <code>THorseCoreParamField</code></td>
+<td><code>Horse.Core.Param.pas</code>, <code>Horse.Core.Param.Field.pas</code></td>
+</tr>
+<tr>
+<td><code>THorseCoreParamFieldLhsBrackets</code></td>
+<td><code>Horse.Core.Param.Field.Brackets.pas</code></td>
+</tr>
+<tr>
+<td><code>THorseCookie</code>, <code>TSameSite</code></td>
+<td><code>Horse.Core.Cookie.pas</code></td>
+</tr>
+<tr>
+<td><code>THorseSessions</code>, <code>TSession</code></td>
+<td><code>Horse.Session.pas</code></td>
+</tr>
+</tbody>
+</table>
+<p>The four parameter collections of <code>THorseRequest</code> — <code>Req.Params</code>, <code>Req.Query</code>, <code>Req.Headers</code> and <code>Req.Cookie</code> — are all <code>THorseCoreParam</code>. <code>Req.ContentFields</code> is also a <code>THorseCoreParam</code> (form-urlencoded and multipart). Reading behavior is the same in all four; only the data source changes. See also <a href="../request/">THorseRequest</a> and the <a href="../../guide/request-response/">Request and response</a> guide.</p>
+<hr />
+<h2 id="thorsecoreparam">THorseCoreParam<a class="headerlink" href="#thorsecoreparam" title="Permanent link">&para;</a></h2>
+<p>A collection of key/value pairs from a request. The instance belongs to the request; do not free it or keep it past the end of the request.</p>
+<div class="highlight"><pre><span></span><code><span class="k">property</span><span class="w"> </span><span class="py">Items</span><span class="p">[</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetItem</span><span class="o">;</span><span class="w"> </span><span class="kp">default</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">TryGetValue</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="k">var</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">Field</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">ContainsKey</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">ContainsValue</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">ToArray</span><span class="o">:</span><span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">TPair</span><span class="o">&lt;</span><span class="k">string</span><span class="o">,</span><span class="w"> </span><span class="k">string</span><span class="o">&gt;&gt;;</span>
+<span class="k">property</span><span class="w"> </span><span class="py">Count</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetCount</span><span class="o">;</span>
+<span class="k">property</span><span class="w"> </span><span class="py">Content</span><span class="o">:</span><span class="w"> </span><span class="n">TStrings</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetContent</span><span class="o">;</span>
+<span class="k">property</span><span class="w"> </span><span class="py">Dictionary</span><span class="o">:</span><span class="w"> </span><span class="n">THorseList</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetDictionary</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">Required</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParam</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AddStream</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AContent</span><span class="o">:</span><span class="w"> </span><span class="n">TStream</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParam</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AddStream</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AContent</span><span class="o">:</span><span class="w"> </span><span class="n">TStream</span><span class="o">;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AOwnsStream</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParam</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="k">constructor</span><span class="w"> </span><span class="nf">Create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AParams</span><span class="o">:</span><span class="w"> </span><span class="n">THorseList</span><span class="o">;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">ADecodeValues</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">True</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<h3 id="items">Items[]<a class="headerlink" href="#items" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">property</span><span class="w"> </span><span class="py">Items</span><span class="p">[</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetItem</span><span class="o">;</span><span class="w"> </span><span class="kp">default</span><span class="o">;</span>
+</code></pre></div>
+<p>Returns the value for the key, or <code>''</code> when the key is absent. It is the <code>default</code> property: <code>Req.Query['name']</code> is the same as <code>Req.Query.Items['name']</code>. It never raises for a missing key.</p>
+<div class="highlight"><pre><span></span><code><span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/users'</span><span class="o">,</span><span class="w"> </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="p">)</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'Looking for '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Query</span><span class="p">[</span><span class="s">'name'</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">' in '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Query</span><span class="p">[</span><span class="s">'category'</span><span class="p">])</span><span class="o">;</span>
+<span class="k">end</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<h3 id="trygetvalue">TryGetValue<a class="headerlink" href="#trygetvalue" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">TryGetValue</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="k">var</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+</code></pre></div>
+<p>Returns <code>True</code> and fills <code>AValue</code> when the key exists; returns <code>False</code> when it does not, without raising. Prefer this over <code>Items[]</code> when you need to tell "absent" apart from "present with an empty value".</p>
+<div class="highlight"><pre><span></span><code><span class="k">var</span>
+<span class="w">  </span><span class="n">LName</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Query</span><span class="o">.</span><span class="n">TryGetValue</span><span class="p">(</span><span class="s">'name'</span><span class="o">,</span><span class="w"> </span><span class="n">LName</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'Hello, '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LName</span><span class="p">)</span>
+<span class="w">  </span><span class="k">else</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Status</span><span class="p">(</span><span class="n">THTTPStatus</span><span class="o">.</span><span class="n">BadRequest</span><span class="p">)</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'{"error":"missing name"}'</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+</code></pre></div>
+<h3 id="field">Field<a class="headerlink" href="#field" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">Field</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span>
+</code></pre></div>
+<p>Returns a <code>THorseCoreParamField</code> for typed access to the value (conversions, required checks, upload). The key lookup is <strong>case-insensitive</strong>. The returned field belongs to the <code>THorseCoreParam</code>; do not free it. See the <code>THorseCoreParamField</code> section below.</p>
+<h3 id="containskey-containsvalue">ContainsKey / ContainsValue<a class="headerlink" href="#containskey-containsvalue" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">ContainsKey</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">ContainsValue</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+</code></pre></div>
+<p><code>ContainsKey</code> reports whether the key exists; <code>ContainsValue</code> reports whether any value equals <code>AValue</code>.</p>
+<h3 id="toarray-count-content-dictionary">ToArray / Count / Content / Dictionary<a class="headerlink" href="#toarray-count-content-dictionary" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">ToArray</span><span class="o">:</span><span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">TPair</span><span class="o">&lt;</span><span class="k">string</span><span class="o">,</span><span class="w"> </span><span class="k">string</span><span class="o">&gt;&gt;;</span>
+<span class="k">property</span><span class="w"> </span><span class="py">Count</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetCount</span><span class="o">;</span>
+<span class="k">property</span><span class="w"> </span><span class="py">Content</span><span class="o">:</span><span class="w"> </span><span class="n">TStrings</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetContent</span><span class="o">;</span>
+<span class="k">property</span><span class="w"> </span><span class="py">Dictionary</span><span class="o">:</span><span class="w"> </span><span class="n">THorseList</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetDictionary</span><span class="o">;</span>
+</code></pre></div>
+<ul>
+<li><code>ToArray</code> returns all pairs as <code>TArray&lt;TPair&lt;string, string&gt;&gt;</code>.</li>
+<li><code>Count</code> is the number of pairs.</li>
+<li><code>Content</code> is the raw content (<code>TStrings</code>) when the collection was populated from a body.</li>
+<li><code>Dictionary</code> is the internal dictionary (<code>TDictionary&lt;string, string&gt;</code> on Delphi; <code>TStringList</code> on FPC). Do not free or replace it.</li>
+</ul>
+<h3 id="required">Required<a class="headerlink" href="#required" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">Required</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParam</span><span class="o">;</span>
+</code></pre></div>
+<p>Marks the collection as required (<code>True</code>) or not (<code>False</code>, the default). The practical effect is on <code>Field(...).AsString</code> and the other converters: with the collection marked required, accessing a missing field raises <code>EHorseException</code> with status <code>400 Bad Request</code>. The method returns the <code>THorseCoreParam</code> itself (fluent). For per-field required checks, use <code>Field('id').Required</code> — see below.</p>
+<h3 id="addstream">AddStream<a class="headerlink" href="#addstream" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">AddStream</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AContent</span><span class="o">:</span><span class="w"> </span><span class="n">TStream</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParam</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AddStream</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AKey</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AContent</span><span class="o">:</span><span class="w"> </span><span class="n">TStream</span><span class="o">;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AOwnsStream</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParam</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+</code></pre></div>
+<p>Registers a stream under a key, to be read later via <code>Field(AKey).AsStream</code>. This is the mechanism providers use to expose multipart upload files.</p>
+<ul>
+<li><code>AOwnsStream = False</code> (default, 2-parameter overload): the stream stays owned by whoever created it; the <code>THorseCoreParam</code> never frees it.</li>
+<li><code>AOwnsStream = True</code>: ownership moves to the <code>THorseCoreParam</code>, which frees the stream in <code>Clear</code>/<code>Destroy</code>.</li>
+</ul>
+<p>Returns the <code>THorseCoreParam</code> itself (fluent). This method exists for middlewares and providers; handlers normally only read via <code>Field(...).AsStream</code>.</p>
+<hr />
+<h2 id="thorsecoreparamfield">THorseCoreParamField<a class="headerlink" href="#thorsecoreparamfield" title="Permanent link">&para;</a></h2>
+<p>Typed access to a single field. Obtained from <code>THorseCoreParam.Field(AKey)</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">AsString</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsInteger</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsInt64</span><span class="o">:</span><span class="w"> </span><span class="kt">Int64</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsFloat</span><span class="o">:</span><span class="w"> </span><span class="kt">Double</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsExtended</span><span class="o">:</span><span class="w"> </span><span class="kt">Extended</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsCurrency</span><span class="o">:</span><span class="w"> </span><span class="kt">Currency</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsBoolean</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsDate</span><span class="o">:</span><span class="w"> </span><span class="kt">TDateTime</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsTime</span><span class="o">:</span><span class="w"> </span><span class="kt">TTime</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsDateTime</span><span class="o">:</span><span class="w"> </span><span class="kt">TDateTime</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsISO8601DateTime</span><span class="o">:</span><span class="w"> </span><span class="kt">TDateTime</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsStream</span><span class="o">:</span><span class="w"> </span><span class="n">TStream</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsList</span><span class="o">:</span><span class="w"> </span><span class="n">TList</span><span class="o">&lt;</span><span class="k">string</span><span class="o">&gt;;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">AsList</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;:</span><span class="w"> </span><span class="n">TList</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span><span class="w">             </span><span class="c1">// Delphi only</span>
+<span class="k">procedure</span><span class="w"> </span><span class="nf">SaveToFile</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AFileName</span><span class="o">:</span><span class="w"> </span><span class="k">String</span><span class="p">)</span><span class="o">;</span>
+<span class="k">property</span><span class="w"> </span><span class="py">LhsBrackets</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamFieldLhsBrackets</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FLhsBrackets</span><span class="o">;</span>
+
+<span class="c1">// Fluent configuration (return the field itself):</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">Required</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">Required</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">RequiredMessage</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">InvalidFormatMessage</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">DateFormat</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">TimeFormat</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">TrueValue</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">ReturnUTC</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span>
+</code></pre></div>
+<h3 id="missing-field-rule">Missing-field rule<a class="headerlink" href="#missing-field-rule" title="Permanent link">&para;</a></h3>
+<p>When the field <strong>does not exist</strong> in the collection:</p>
+<ul>
+<li>without <code>Required</code>: converters return the zero value of the type — <code>AsString</code> returns <code>''</code>, <code>AsInteger</code>/<code>AsInt64</code> return <code>0</code>, <code>AsFloat</code> returns <code>0</code>, <code>AsBoolean</code> returns <code>False</code>, <code>AsStream</code> returns <code>nil</code>.</li>
+<li>with <code>Required</code> (or with the collection marked by <code>THorseCoreParam.Required(True)</code>): converters raise <code>EHorseException</code> with status <code>400 Bad Request</code> and the message set in <code>RequiredMessage</code> (default: <code>The &lt;field&gt; param is required.</code>).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/users/:id'</span><span class="o">,</span><span class="w"> </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="p">)</span>
+<span class="k">var</span>
+<span class="w">  </span><span class="n">LId</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="n">LId</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Params</span><span class="o">.</span><span class="n">Field</span><span class="p">(</span><span class="s">'id'</span><span class="p">)</span><span class="o">.</span><span class="n">Required</span><span class="o">.</span><span class="n">AsInteger</span><span class="o">;</span>
+<span class="w">  </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'User: '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LId</span><span class="o">.</span><span class="n">ToString</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<h3 id="converters">Converters<a class="headerlink" href="#converters" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Conversion</th>
+<th>Format failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AsString</code></td>
+<td>raw value</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>AsInteger</code> / <code>AsInt64</code></td>
+<td><code>StrToInt</code> / <code>StrToInt64</code> of the trimmed value</td>
+<td><code>EHorseException</code> 400</td>
+</tr>
+<tr>
+<td><code>AsFloat</code> / <code>AsExtended</code></td>
+<td><code>StrToFloat</code> of the trimmed value</td>
+<td><code>EHorseException</code> 400</td>
+</tr>
+<tr>
+<td><code>AsCurrency</code></td>
+<td><code>StrToCurr</code> of the trimmed value</td>
+<td><code>EHorseException</code> 400</td>
+</tr>
+<tr>
+<td><code>AsBoolean</code></td>
+<td>compares the trimmed value with <code>TrueValue</code> (case-insensitive)</td>
+<td>never — returns <code>False</code> when different</td>
+</tr>
+<tr>
+<td><code>AsDate</code></td>
+<td><code>StrToDate</code> with <code>DateFormat</code></td>
+<td><code>EHorseException</code> 400</td>
+</tr>
+<tr>
+<td><code>AsTime</code></td>
+<td><code>StrToTime</code> with <code>TimeFormat</code></td>
+<td><code>EHorseException</code> 400</td>
+</tr>
+<tr>
+<td><code>AsDateTime</code></td>
+<td><code>StrToDateTime</code> with <code>DateFormat</code> + <code>TimeFormat</code></td>
+<td><code>EHorseException</code> 400</td>
+</tr>
+<tr>
+<td><code>AsISO8601DateTime</code></td>
+<td>ISO 8601 parse (<code>yyyy-mm-ddThh:nn:ss</code>, with <code>Z</code> or offset)</td>
+<td><code>EHorseException</code> 400</td>
+</tr>
+<tr>
+<td><code>AsStream</code></td>
+<td>stream registered via <code>AddStream</code>; repositioned to <code>0</code></td>
+<td><code>nil</code> when there is no stream; 400 when missing + <code>Required</code></td>
+</tr>
+<tr>
+<td><code>AsList</code></td>
+<td>splits the value on <code>,</code> into a <code>TList&lt;string&gt;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>AsList&lt;T&gt;</code></td>
+<td>splits on <code>,</code> and converts each item to <code>T</code> (<code>Integer</code>, <code>Double</code>, <code>TDateTime</code>, <code>TDate</code>, <code>string</code>) — <strong>Delphi only</strong></td>
+<td><code>EHorseException</code> 400</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li><code>AsBoolean</code> <strong>has no fixed true value</strong>: by default, no value counts as true until <code>TrueValue</code> is set. <code>Field('active').TrueValue('yes').AsBoolean</code> returns <code>True</code> for <code>yes</code>, <code>YES</code> or <code>Yes</code> (case-insensitive comparison) and <code>False</code> for any other value.</li>
+<li><code>DateFormat</code>/<code>TimeFormat</code> set the format expected by <code>AsDate</code>/<code>AsTime</code>/<code>AsDateTime</code> (e.g. <code>DateFormat('yyyy-mm-dd')</code>). The date separator is adjusted automatically when the format contains <code>-</code>.</li>
+<li><code>ReturnUTC(True)</code> makes <code>AsISO8601DateTime</code> return the value converted to UTC.</li>
+<li><code>InvalidFormatMessage</code> customizes the 400 message for an invalid format; <code>RequiredMessage</code> customizes the one for a missing required field.</li>
+</ul>
+<h3 id="asstream-multipart-upload">AsStream (multipart upload)<a class="headerlink" href="#asstream-multipart-upload" title="Permanent link">&para;</a></h3>
+<p>For a file field of a <code>multipart/form-data</code> body, <code>Field('file').AsStream</code> returns the upload stream, already repositioned to <code>0</code>. <strong>Do not free the stream</strong>: it belongs to the request and is freed at the end of the request.</p>
+<div class="highlight"><pre><span></span><code><span class="n">THorse</span><span class="o">.</span><span class="n">Post</span><span class="p">(</span><span class="s">'/upload'</span><span class="o">,</span><span class="w"> </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="p">)</span>
+<span class="k">var</span>
+<span class="w">  </span><span class="n">LStream</span><span class="o">:</span><span class="w"> </span><span class="n">TStream</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="n">LStream</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">ContentFields</span><span class="o">.</span><span class="n">Field</span><span class="p">(</span><span class="s">'file'</span><span class="p">)</span><span class="o">.</span><span class="n">AsStream</span><span class="o">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nb">Assigned</span><span class="p">(</span><span class="n">LStream</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="k">begin</span>
+<span class="w">    </span><span class="n">LStream</span><span class="o">.</span><span class="n">SaveToFile</span><span class="p">(</span><span class="s">'uploaded.bin'</span><span class="p">)</span><span class="o">;</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'uploaded'</span><span class="p">)</span><span class="o">;</span>
+<span class="w">  </span><span class="k">end</span>
+<span class="w">  </span><span class="k">else</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Status</span><span class="p">(</span><span class="n">THTTPStatus</span><span class="o">.</span><span class="n">BadRequest</span><span class="p">)</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'{"error":"missing file"}'</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<h3 id="savetofile">SaveToFile<a class="headerlink" href="#savetofile" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">procedure</span><span class="w"> </span><span class="nf">SaveToFile</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AFileName</span><span class="o">:</span><span class="w"> </span><span class="k">String</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<p>Writes the field content (the stream, when present) to the file <code>AFileName</code>.</p>
+<h3 id="lhsbrackets-bracket-variants">LhsBrackets — bracket variants<a class="headerlink" href="#lhsbrackets-bracket-variants" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">property</span><span class="w"> </span><span class="py">LhsBrackets</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamFieldLhsBrackets</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FLhsBrackets</span><span class="o">;</span>
+</code></pre></div>
+<p>When the query uses bracket syntax (<code>?age[gte]=18&amp;name[like]=%vin%</code>), the operators are available at <code>Field('age').LhsBrackets</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">THorseCoreParamFieldLhsBrackets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">class</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Eq</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FEq</span><span class="o">;</span><span class="w">               </span><span class="c1">// [eq]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Ne</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FNe</span><span class="o">;</span><span class="w">               </span><span class="c1">// [ne]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Lt</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FLt</span><span class="o">;</span><span class="w">               </span><span class="c1">// [lt]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Lte</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FLte</span><span class="o">;</span><span class="w">             </span><span class="c1">// [lte]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Gt</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FGt</span><span class="o">;</span><span class="w">               </span><span class="c1">// [gt]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Gte</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FGte</span><span class="o">;</span><span class="w">             </span><span class="c1">// [gte]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Range</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FRange</span><span class="o">;</span><span class="w">         </span><span class="c1">// [range]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Like</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FLike</span><span class="o">;</span><span class="w">           </span><span class="c1">// [like]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Contains</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FContains</span><span class="o">;</span><span class="w">   </span><span class="c1">// [contains]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">StartsWith</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FStartsWith</span><span class="o">;</span><span class="w"> </span><span class="c1">// [startsWith]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">EndsWith</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FEndsWith</span><span class="o">;</span><span class="w">   </span><span class="c1">// [endsWith]</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Types</span><span class="o">:</span><span class="w"> </span><span class="n">TLhsBrackets</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FTypes</span><span class="w"> </span><span class="kp">write</span><span class="w"> </span><span class="nf">FTypes</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">GetValue</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AType</span><span class="o">:</span><span class="w"> </span><span class="n">TLhsBracketsType</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+
+<span class="n">TLhsBracketsType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Equal</span><span class="o">,</span><span class="w"> </span><span class="n">NotEqual</span><span class="o">,</span><span class="w"> </span><span class="n">LessThan</span><span class="o">,</span><span class="w"> </span><span class="n">LessThanOrEqual</span><span class="o">,</span><span class="w"> </span><span class="n">GreaterThan</span><span class="o">,</span>
+<span class="w">  </span><span class="n">GreaterThanOrEqual</span><span class="o">,</span><span class="w"> </span><span class="n">Range</span><span class="o">,</span><span class="w"> </span><span class="n">Like</span><span class="o">,</span><span class="w"> </span><span class="n">Contains</span><span class="o">,</span><span class="w"> </span><span class="n">StartsWith</span><span class="o">,</span><span class="w"> </span><span class="n">EndsWith</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<p>The suffixes are exact — note the camelCase in <code>[startsWith]</code> and <code>[endsWith]</code>. <code>Types</code> is the set of operators present for the field; enum members are qualified (<code>TLhsBracketsType.GreaterThanOrEqual</code>).</p>
+<p><strong>Brackets are opt-in and off by default.</strong> They are only populated when the application enables the check before any request:</p>
+<div class="highlight"><pre><span></span><code><span class="k">uses</span><span class="w"> </span><span class="n">Horse</span><span class="o">.</span><span class="n">Core</span><span class="o">.</span><span class="n">Param</span><span class="o">.</span><span class="n">Config</span><span class="o">;</span>
+
+<span class="n">THorseCoreParamConfig</span><span class="o">.</span><span class="n">GetInstance</span><span class="o">.</span><span class="n">CheckLhsBrackets</span><span class="p">(</span><span class="k">True</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<p>With the check off (the default), <code>LhsBrackets.Gte</code> returns <code>''</code> and <code>Types</code> stays empty, even if the query contains <code>age[gte]=18</code>. The <code>age[gte]</code> key remains accessible as a plain literal key via <code>Req.Query['age[gte]']</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/users'</span><span class="o">,</span><span class="w"> </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="p">)</span>
+<span class="k">var</span>
+<span class="w">  </span><span class="n">LAge</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCoreParamField</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="n">LAge</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Query</span><span class="o">.</span><span class="n">Field</span><span class="p">(</span><span class="s">'age'</span><span class="p">)</span><span class="o">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="n">TLhsBracketsType</span><span class="o">.</span><span class="n">GreaterThanOrEqual</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">LAge</span><span class="o">.</span><span class="n">LhsBrackets</span><span class="o">.</span><span class="n">Types</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'age &gt;= '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LAge</span><span class="o">.</span><span class="n">LhsBrackets</span><span class="o">.</span><span class="n">Gte</span><span class="p">)</span>
+<span class="w">  </span><span class="k">else</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'no age filter'</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<h3 id="members-that-are-not-part-of-the-public-api">Members that are not part of the public API<a class="headerlink" href="#members-that-are-not-part-of-the-public-api" title="Permanent link">&para;</a></h3>
+<p><code>Contains</code>, <code>FieldName</code>, <code>Value</code> and <code>Stream</code> are <strong><code>protected</code></strong> properties of <code>THorseCoreParamField</code> — they cannot be read by user code. Use <code>AsString</code> for the value, <code>AsStream</code> for the stream, and <code>THorseCoreParam.ContainsKey</code> to test whether the key exists.</p>
+<hr />
+<h2 id="thorsecookie">THorseCookie<a class="headerlink" href="#thorsecookie" title="Permanent link">&para;</a></h2>
+<p>A typed cookie, with fluent construction and validation per RFC 6265. Obtained via <code>Res.Cookie(AName, AValue)</code> or created directly; sent with <code>Res.AddCookie</code>. See also <a href="../response/">THorseResponse</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TSameSite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">ssNotSet</span><span class="o">,</span><span class="w"> </span><span class="n">ssStrict</span><span class="o">,</span><span class="w"> </span><span class="n">ssLax</span><span class="o">,</span><span class="w"> </span><span class="n">ssNone</span><span class="p">)</span><span class="o">;</span>
+
+<span class="n">THorseCookie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">class</span>
+<span class="w">  </span><span class="k">constructor</span><span class="w"> </span><span class="nf">Create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AName</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">''</span><span class="o">;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">''</span><span class="p">)</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">Value</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookie</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">Domain</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookie</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">Path</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookie</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">Expires</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">TDateTime</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookie</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">MaxAge</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookie</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">Secure</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">True</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookie</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">HttpOnly</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">True</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookie</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">SameSite</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="n">TSameSite</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookie</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">ToHeaderValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">State</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookieState</span><span class="o">;</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Name</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">FName</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+</code></pre></div>
+<p>All setters return the <code>THorseCookie</code> itself (fluent). Defaults: <code>Secure = False</code>, <code>HttpOnly = False</code>, <code>SameSite = ssNotSet</code> (attribute omitted), no <code>Domain</code>, no <code>Path</code>, no <code>Expires</code> and no <code>Max-Age</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/login'</span><span class="o">,</span><span class="w"> </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="p">)</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="n">Res</span><span class="o">.</span><span class="n">Cookie</span><span class="p">(</span><span class="s">'sid'</span><span class="o">,</span><span class="w"> </span><span class="n">SessionId</span><span class="p">)</span>
+<span class="w">    </span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s">'/'</span><span class="p">)</span>
+<span class="w">    </span><span class="o">.</span><span class="n">HttpOnly</span><span class="p">(</span><span class="k">True</span><span class="p">)</span>
+<span class="w">    </span><span class="o">.</span><span class="n">Secure</span><span class="p">(</span><span class="k">True</span><span class="p">)</span>
+<span class="w">    </span><span class="o">.</span><span class="n">SameSite</span><span class="p">(</span><span class="n">ssLax</span><span class="p">)</span>
+<span class="w">    </span><span class="o">.</span><span class="n">MaxAge</span><span class="p">(</span><span class="mi">3600</span><span class="p">)</span><span class="o">;</span>
+<span class="w">  </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'logged in'</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<h3 id="expires-utc-imf-fixdate-format">Expires — UTC, IMF-fixdate format<a class="headerlink" href="#expires-utc-imf-fixdate-format" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">Expires</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">TDateTime</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookie</span><span class="o">;</span>
+</code></pre></div>
+<p>The <code>TDateTime</code> passed is <strong>treated as UTC</strong> and emitted as an IMF-fixdate (<code>Fri, 01 Jan 2027 00:00:00 GMT</code>), with a fixed locale — never <code>DateTimeToStr</code>. Convert to UTC first if the value is in local time.</p>
+<h3 id="maxage">MaxAge<a class="headerlink" href="#maxage" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">MaxAge</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AValue</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookie</span><span class="o">;</span>
+</code></pre></div>
+<p>Emits <code>Max-Age=&lt;seconds&gt;</code>. <code>ToHeaderValue</code> emits both attributes when both are set (<code>Expires</code> before <code>Max-Age</code>).</p>
+<h3 id="toheadervalue-state">ToHeaderValue / State<a class="headerlink" href="#toheadervalue-state" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">ToHeaderValue</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">State</span><span class="o">:</span><span class="w"> </span><span class="n">THorseCookieState</span><span class="o">;</span>
+</code></pre></div>
+<p><code>ToHeaderValue</code> returns the <code>Set-Cookie</code> header value per RFC 6265 §4.1, <strong>without</strong> the <code>Set-Cookie:</code> prefix. Example output:</p>
+<div class="highlight"><pre><span></span><code>sid=abc123; Path=/; Expires=Fri, 01 Jan 2027 00:00:00 GMT; Max-Age=3600; Secure; HttpOnly; SameSite=Lax
+</code></pre></div>
+<p><code>State</code> returns a record (<code>THorseCookieState</code>) with the cookie's current fields (<code>Name</code>, <code>Value</code>, <code>Domain</code>, <code>Path</code>, <code>HasExpires</code>/<code>Expires</code>, <code>HasMaxAge</code>/<code>MaxAge</code>, <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code>).</p>
+<h3 id="validation-rfc-6265">Validation (RFC 6265)<a class="headerlink" href="#validation-rfc-6265" title="Permanent link">&para;</a></h3>
+<p>Name and value are validated at creation and in every setter; an invalid value raises <code>EHorseException</code>:</p>
+<ul>
+<li>the name must be a <em>token</em>: it cannot be empty and cannot contain control characters, <code>DEL</code>, or separators (<code>()&lt;&gt;@,;:\"/[]?={}</code> and space);</li>
+<li>name, value, <code>Domain</code> and <code>Path</code> cannot contain control characters, <code>CR</code>/<code>LF</code>, or <code>;</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">THorseCookie</span><span class="o">.</span><span class="n">Create</span><span class="p">(</span><span class="s">'bad;name'</span><span class="o">,</span><span class="w"> </span><span class="s">'x'</span><span class="p">)</span><span class="o">;</span>
+<span class="c1">// raises EHorseException: Invalid character in cookie name "bad;name" (RFC 6265 token)</span>
+</code></pre></div>
+<h3 id="per-provider-and-per-compiler-limitations">Per-provider and per-compiler limitations<a class="headerlink" href="#per-provider-and-per-compiler-limitations" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Indy has no <code>Max-Age</code></strong>: Indy's <code>TCookie</code> cannot represent <code>Max-Age</code>; the Horse mapper uses only <code>Expires</code> on that provider. To control expiry on Indy, use <code>.Expires()</code> instead of <code>.MaxAge()</code>.</li>
+<li><strong><code>HttpOnly</code> requires Delphi 10.2 Tokyo or later</strong>: Delphi Berlin's <code>TCookie</code> lacks the property; on earlier versions the attribute is ignored when mapping to the provider.</li>
+<li><strong><code>SameSite</code> requires Delphi 11 Alexandria or later</strong>: Delphi 10.4 Sydney's <code>TCookie</code> lacks the property (issue #633); on earlier versions the attribute is ignored when mapping.</li>
+</ul>
+<p>These limitations affect only the mapping to the Indy provider's <code>TCookie</code>. <code>ToHeaderValue</code> always emits the configured attributes, and providers that write the header directly (epoll, IOCP, HttpSys) emit them normally.</p>
+<hr />
+<h2 id="thorsesessions-reqsessions-and-reqsessiont">THorseSessions, Req.Sessions and Req.Session\&lt;T&gt;<a class="headerlink" href="#thorsesessions-reqsessions-and-reqsessiont" title="Permanent link">&para;</a></h2>
+<p>Per-request state kept in session objects. There are two related but distinct mechanisms:</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Access</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class-keyed session map</td>
+<td><code>Req.Sessions</code> (<code>THorseSessions</code>)</td>
+<td>several typed sessions per request, keyed by class</td>
+</tr>
+<tr>
+<td>Single session slot</td>
+<td><code>Req.Session&lt;T&gt;</code> / <code>Req.Session(obj)</code></td>
+<td>one session object per request (used by middlewares such as horse-jwt)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="thorsesessions">THorseSessions<a class="headerlink" href="#thorsesessions" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">TSession</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="k">end</span><span class="o">;</span>
+<span class="n">TSessionClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">TSession</span><span class="o">;</span>
+
+<span class="n">THorseSessions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">class</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">TryGetSession</span><span class="o">&lt;</span><span class="n">T</span><span class="o">:</span><span class="w"> </span><span class="k">class</span><span class="o">&gt;</span><span class="p">(</span><span class="n">out</span><span class="w"> </span><span class="n">ASession</span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">Contains</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ASessionClass</span><span class="o">:</span><span class="w"> </span><span class="n">TSessionClass</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">;</span>
+<span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="nf">SetSession</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ASessionClass</span><span class="o">:</span><span class="w"> </span><span class="n">TSessionClass</span><span class="o">;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">AInstance</span><span class="o">:</span><span class="w"> </span><span class="n">TSession</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseSessions</span><span class="o">;</span>
+<span class="w">  </span><span class="k">procedure</span><span class="w"> </span><span class="nf">Clear</span><span class="o">;</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="py">Session</span><span class="p">[</span><span class="k">const</span><span class="w"> </span><span class="n">ASessionClass</span><span class="o">:</span><span class="w"> </span><span class="n">TSessionClass</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="n">TSession</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetSession</span><span class="o">;</span>
+<span class="w">  </span><span class="k">property</span><span class="w"> </span><span class="err">&amp;</span><span class="k">Object</span><span class="p">[</span><span class="k">const</span><span class="w"> </span><span class="py">ASessionClass</span><span class="o">:</span><span class="w"> </span><span class="n">TSessionClass</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="kt">TObject</span><span class="w"> </span><span class="kp">read</span><span class="w"> </span><span class="nf">GetObject</span><span class="o">;</span>
+<span class="w">  </span><span class="k">constructor</span><span class="w"> </span><span class="nf">Create</span><span class="o">;</span>
+<span class="w">  </span><span class="k">destructor</span><span class="w"> </span><span class="nf">Destroy</span><span class="o">;</span><span class="w"> </span><span class="kp">override</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+</code></pre></div>
+<p>Accessed via <code>Req.Sessions</code> (created on demand on first read). The key is the session <strong>class</strong> itself (the class reference, not <code>ClassName</code>).</p>
+<ul>
+<li><code>SetSession(TMySession, LInstance)</code> registers the instance; the dictionary <strong>takes ownership</strong> and frees the previous session of the same class, if any. Returns the <code>THorseSessions</code> itself (fluent).</li>
+<li><code>TryGetSession&lt;TMySession&gt;(LSession)</code> returns <code>True</code> and fills <code>LSession</code> when present; <code>False</code> otherwise.</li>
+<li><code>Contains(TMySession)</code> tests for existence.</li>
+<li><code>Session[TMySession]</code> returns the registered instance (raises a dictionary exception when absent — prefer <code>TryGetSession</code>).</li>
+<li><code>Clear</code> frees all registered sessions. <code>THorseSessions</code> is cleared automatically at the end of the request; there is no need to call <code>Clear</code> manually.</li>
+<li>The registered class must descend from <code>TSession</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">uses</span><span class="w"> </span><span class="n">Horse</span><span class="o">.</span><span class="n">Session</span><span class="o">;</span>
+
+<span class="k">type</span>
+<span class="w">  </span><span class="n">TMySession</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">class</span><span class="p">(</span><span class="n">TSession</span><span class="p">)</span>
+<span class="w">  </span><span class="kp">public</span>
+<span class="w">    </span><span class="n">UserId</span><span class="o">:</span><span class="w"> </span><span class="kt">Integer</span><span class="o">;</span>
+<span class="w">  </span><span class="k">end</span><span class="o">;</span>
+
+<span class="n">THorse</span><span class="o">.</span><span class="n">Use</span><span class="p">(</span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TNextProc</span><span class="p">)</span>
+<span class="k">var</span>
+<span class="w">  </span><span class="n">LSession</span><span class="o">:</span><span class="w"> </span><span class="n">TMySession</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="n">LSession</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TMySession</span><span class="o">.</span><span class="n">Create</span><span class="o">;</span>
+<span class="w">  </span><span class="n">LSession</span><span class="o">.</span><span class="n">UserId</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">42</span><span class="o">;</span>
+<span class="w">  </span><span class="n">Req</span><span class="o">.</span><span class="n">Sessions</span><span class="o">.</span><span class="n">SetSession</span><span class="p">(</span><span class="n">TMySession</span><span class="o">,</span><span class="w"> </span><span class="n">LSession</span><span class="p">)</span><span class="o">;</span>
+<span class="w">  </span><span class="n">Next</span><span class="p">()</span><span class="o">;</span>
+<span class="k">end</span><span class="p">)</span><span class="o">;</span>
+
+<span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/me'</span><span class="o">,</span><span class="w"> </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="p">)</span>
+<span class="k">var</span>
+<span class="w">  </span><span class="n">LSession</span><span class="o">:</span><span class="w"> </span><span class="n">TMySession</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Sessions</span><span class="o">.</span><span class="n">TryGetSession</span><span class="o">&lt;</span><span class="n">TMySession</span><span class="o">&gt;</span><span class="p">(</span><span class="n">LSession</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'User: '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LSession</span><span class="o">.</span><span class="n">UserId</span><span class="o">.</span><span class="n">ToString</span><span class="p">)</span>
+<span class="w">  </span><span class="k">else</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Status</span><span class="p">(</span><span class="n">THTTPStatus</span><span class="o">.</span><span class="n">Unauthorized</span><span class="p">)</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'{"error":"no session"}'</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<h3 id="reqsessiont-single-slot">Req.Session\&lt;T&gt; (single slot)<a class="headerlink" href="#reqsessiont-single-slot" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">Session</span><span class="o">&lt;</span><span class="n">T</span><span class="o">:</span><span class="w"> </span><span class="k">class</span><span class="o">&gt;:</span><span class="w"> </span><span class="n">T</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+<span class="k">function</span><span class="w"> </span><span class="nf">Session</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ASession</span><span class="o">:</span><span class="w"> </span><span class="kt">TObject</span><span class="o">;</span><span class="w"> </span><span class="n">AOwnsSession</span><span class="o">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">False</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">overload</span><span class="o">;</span>
+</code></pre></div>
+<ul>
+<li><code>Session&lt;T&gt;</code> returns the single-slot object cast to <code>T</code>. <strong>It creates nothing</strong>: if no object was registered, it returns the <code>nil</code> cast.</li>
+<li><code>Session(AObject, AOwnsSession)</code> registers the object in the slot. <code>AOwnsSession = False</code> (default): the request does not free the object; <code>True</code>: the request frees the object at the end of the request, and frees the previous one when replacing it.</li>
+</ul>
+<p>This is the mechanism authentication middlewares use: horse-jwt, for example, stores the claims in <code>Req.Session&lt;TJWTClaims&gt;</code>, and the handler reads them with the same call. Do not confuse it with <code>Req.Sessions</code> (the map): they are independent stores.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Middleware: registers the claims in the single slot</span>
+<span class="n">Req</span><span class="o">.</span><span class="n">Session</span><span class="p">(</span><span class="n">TMyClaims</span><span class="o">.</span><span class="n">Create</span><span class="p">)</span><span class="o">;</span>
+
+<span class="c1">// Handler: reads the claims</span>
+<span class="k">var</span>
+<span class="w">  </span><span class="n">LClaims</span><span class="o">:</span><span class="w"> </span><span class="n">TMyClaims</span><span class="o">;</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="n">LClaims</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Session</span><span class="o">&lt;</span><span class="n">TMyClaims</span><span class="o">&gt;;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nb">Assigned</span><span class="p">(</span><span class="n">LClaims</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'Hello, '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Name</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="o">;</span>
+</code></pre></div>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../errors/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Errors and HTTP status">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Errors and HTTP status
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../instance/" class="md-footer__link md-footer__link--next" aria-label="Next: THorseInstance">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                THorseInstance
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; HashLoad
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://t.me/hashload" target="_blank" rel="noopener" title="t.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.youtube.com/channel/UCl4IApn7H4mZ1V-nmNijL6A" target="_blank" rel="noopener" title="www.youtube.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://discord.gg/VBBPhv6m" target="_blank" rel="noopener" title="discord.gg" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "header.autohide", "search.suggest", "search.highlight", "content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

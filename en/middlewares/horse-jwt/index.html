@@ -10,11 +10,13 @@
       
       
       
+        <link rel="canonical" href="https://hashload.github.io/horse-doc/en/middlewares/horse-jwt/">
       
-        <link rel="prev" href="../octet-stream/">
+      
+        <link rel="prev" href="../jhonson/">
       
       
-        <link rel="next" href="../handle-exception/">
+        <link rel="next" href="../horse-cors/">
       
       
         
@@ -24,7 +26,7 @@
         
       
       
-      <link rel="icon" href="../../../assets/images/favicon.png">
+      <link rel="icon" href="../../../assets/horse.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
@@ -55,6 +57,8 @@
       
     
     
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -66,10 +70,12 @@
   
     
     
+      
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="indigo">
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -90,14 +96,11 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../" title="Horse" class="md-header__button md-logo" aria-label="Horse" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 6v3.5l-1.5.5-1.54-2.46c-.13-.21-.46-.12-.46.13v3.58c0 .98-.39 1.86-1 2.53V21H15v-6h-.25c-.21 0-.42-.03-.62-.06l-4.44-.74-1.12 2.01.96 4.79H7l-1-4.75c-.03-.3 0-.6.16-.86l1.02-1.81a3.27 3.27 0 0 1-1.68-2.77c-.04.15-.06.37-.03.69.03.44.14 1.09.07 1.81-.04.72-.37 1.46-.79 1.95-.43.49-.9.83-1.4 1.09l-.7-.7c.19-.47.38-.89.42-1.28.06-.37-.01-.67-.12-.94l-.53-1.13c-.21-.51-.47-1.25-.42-2.12.03-.85.5-1.96 1.39-2.57.9-.61 1.87-.69 2.66-.53.5.1 1.01.34 1.45.68.37-.17.8-.26 1.25-.26h5.75V7c0-2.21 1.79-4 4-4H22l-.89 1.34c.54.36.89.97.89 1.66"/></svg>
+  <img src="../../../assets/horse.png" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -122,7 +125,33 @@
     </div>
     
       
+        <form class="md-header__option" data-md-component="palette">
+  
     
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
       <div class="md-header__option">
@@ -177,6 +206,8 @@
         </button>
       </nav>
       
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -200,7 +231,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    GitHub
+    HashLoad/horse
   </div>
 </a>
       </div>
@@ -213,6 +244,155 @@
       
       
         
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Welcome
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../routing/" class="md-tabs__link">
+          
+  
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/thorse/" class="md-tabs__link">
+          
+  
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../middlewares/" class="md-tabs__link">
+          
+  
+  
+  Middlewares
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Frequently asked questions
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guidelines/" class="md-tabs__link">
+          
+  
+  
+  Community
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
           
         
       
@@ -227,13 +407,14 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../" title="Horse" class="md-nav__button md-logo" aria-label="Horse" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 6v3.5l-1.5.5-1.54-2.46c-.13-.21-.46-.12-.46.13v3.58c0 .98-.39 1.86-1 2.53V21H15v-6h-.25c-.21 0-.42-.03-.62-.06l-4.44-.74-1.12 2.01.96 4.79H7l-1-4.75c-.03-.3 0-.6.16-.86l1.02-1.81a3.27 3.27 0 0 1-1.68-2.77c-.04.15-.06.37-.03.69.03.44.14 1.09.07 1.81-.04.72-.37 1.46-.79 1.95-.43.49-.9.83-1.4 1.09l-.7-.7c.19-.47.38-.89.42-1.28.06-.37-.01-.67-.12-.94l-.53-1.13c-.21-.51-.47-1.25-.42-2.12.03-.85.5-1.96 1.39-2.57.9-.61 1.87-.69 2.66-.53.5.1 1.01.34 1.45.68.37-.17.8-.26 1.25-.26h5.75V7c0-2.21 1.79-4 4-4H22l-.89 1.34c.54.36.89.97.89 1.66"/></svg>
+  <img src="../../../assets/horse.png" alt="logo">
 
     </a>
     Horse
@@ -246,7 +427,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    GitHub
+    HashLoad/horse
   </div>
 </a>
     </div>
@@ -290,12 +471,19 @@
     
     
     
+      
+      
+        
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
         
           
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
@@ -305,7 +493,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Getting Started
   
 
     
@@ -321,7 +509,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Introduction
+    Getting Started
   
 
           </label>
@@ -397,7 +585,7 @@
   <span class="md-ellipsis">
     
   
-    Routing
+    Basic Routing
   
 
     
@@ -428,12 +616,19 @@
     
     
     
+      
+      
+        
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
@@ -479,7 +674,91 @@
   <span class="md-ellipsis">
     
   
-    Roteamento
+    Routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/request-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request and response
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming (NDJSON and SSE)
   
 
     
@@ -507,7 +786,7 @@
   <span class="md-ellipsis">
     
   
-    Arquivos estáticos
+    Static files
   
 
     
@@ -528,14 +807,865 @@
   
   
     <li class="md-nav__item">
-      <a href="../../faq/" class="md-nav__link">
+      <a href="../../guide/lifecycle-hooks/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Perguntas frequentes
+    Lifecycle hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/dependency-injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependency injection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/graceful-shutdown/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graceful shutdown
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/multi-instance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple instances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/compiler-support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compiler support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/security-auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security and authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/ssl-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS and TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/architecture-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/database-pooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database connection pooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/memory-buffer-pool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory buffer pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/thorse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorseRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorseResponse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Router, groups and routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors and HTTP status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameters, Cookies and Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/instance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    THorseInstance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket (API)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming (API)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/grpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/epoll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    epoll Provider (Linux)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/iocp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IOCP Provider (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/httpsys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HttpSys Provider (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals and Advanced Topics
   
 
     
@@ -568,64 +1698,23 @@
     
     
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+      
+      
         
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Resources
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Resources
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-    
-  
-  
-  
+      
     
     
-    
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -643,8 +1732,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_1">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -668,7 +1757,7 @@
   <span class="md-ellipsis">
     
   
-    Middlewares no Horse
+    Middlewares in Horse
   
 
     
@@ -696,7 +1785,7 @@
   <span class="md-ellipsis">
     
   
-    Usando middlewares
+    Using middlewares
   
 
     
@@ -724,7 +1813,7 @@
   <span class="md-ellipsis">
     
   
-    Escrevendo middlewares
+    Writing middlewares
   
 
     
@@ -750,15 +1839,23 @@
     
     
     
+      
+      
+        
+          
+          
+        
+      
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_4_1_4" id="__nav_4_1_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
             
   
   
@@ -776,8 +1873,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_1_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -802,90 +1899,6 @@
     
   
     Jhonson
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../basic-auth/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Basic Auth
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../horse-cors/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Horse CORS
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../octet-stream/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Octet Stream
   
 
     
@@ -966,10 +1979,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#pre-requisitos" class="md-nav__link">
+  <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⭕ Pré-requisitos
+        ⭕ Prerequisites
       
     </span>
   </a>
@@ -977,10 +1990,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#instalacao" class="md-nav__link">
+  <a href="#installation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚙️ Instalação
+        ⚙️ Installation
       
     </span>
   </a>
@@ -988,10 +2001,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#compatibilidade" class="md-nav__link">
+  <a href="#compatibility" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ✔️ Compatibilidade
+        ✔️ Compatibility
       
     </span>
   </a>
@@ -999,10 +2012,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#inicio-rapido" class="md-nav__link">
+  <a href="#quick-start-all-routes-require-a-token" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚡️ Início Rápido
+        🤙 Quick start — all routes require a token
       
     </span>
   </a>
@@ -1010,22 +2023,55 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exemplos-de-uso" class="md-nav__link">
+  <a href="#per-route-use-only-some-routes-require-a-token" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🤙 Exemplos de Uso
+        🤙 Per-route use — only some routes require a token
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="🤙 Exemplos de Uso">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-thorsejwtconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚙️ Configuration — THorseJWTConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creating-a-token-delphi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating a token (Delphi)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#custom-payload-tmyclaims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom payload — TMyClaims
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Custom payload — TMyClaims">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#como-criar-um-token" class="md-nav__link">
+  <a href="#creating-a-token-with-the-custom-payload" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Como criar um token?
+        Creating a token with the custom payload
       
     </span>
   </a>
@@ -1033,10 +2079,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#como-criar-um-payload-personalizado" class="md-nav__link">
+  <a href="#reading-the-payload-via-reqsessiontmyclaims" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Como criar um Payload personalizado?
+        Reading the payload — via Req.Session&lt;TMyClaims&gt;
       
     </span>
   </a>
@@ -1044,32 +2090,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#como-criar-um-token-com-o-payload-personalizado" class="md-nav__link">
+  <a href="#reading-the-payload-via-reqservicesresolve-no-session-conflict" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Como criar um token com o Payload personalizado?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#como-ler-um-payload-personalizado" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Como ler um Payload personalizado
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#como-criar-rotas-publicas-e-privadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Como criar rotas públicas e privadas?
+        Reading the payload — via Req.Services.Resolve (no Session conflict)
       
     </span>
   </a>
@@ -1082,10 +2106,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#avisos" class="md-nav__link">
+  <a href="#order-in-the-chain" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚠️ Avisos
+        Order in the chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warnings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Warnings
       
     </span>
   </a>
@@ -1096,6 +2131,118 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../horse-cors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse CORS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../octet-stream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Octet Stream
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basic-auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../horse-compression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1139,15 +2286,22 @@
     
     
     
+      
+      
+        
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_4_7" >
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_8" >
         
           
-          <label class="md-nav__link" for="__nav_4_1_4_7" id="__nav_4_1_4_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_4_8" id="__nav_5_4_8_label" tabindex="0">
             
   
   
@@ -1165,8 +2319,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_1_4_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_4_7">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1190,7 +2344,7 @@
   <span class="md-ellipsis">
     
   
-    Como Usar?
+    Horse Logger
   
 
     
@@ -1214,15 +2368,22 @@
     
     
     
+      
+      
+        
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_4_7_2" >
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4_8_2" >
         
           
-          <label class="md-nav__link" for="__nav_4_1_4_7_2" id="__nav_4_1_4_7_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_4_8_2" id="__nav_5_4_8_2_label" tabindex="0">
             
   
   
@@ -1240,8 +2401,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_4_1_4_7_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_4_7_2">
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_4_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_8_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1293,7 +2454,7 @@
   <span class="md-ellipsis">
     
   
-    Arquivo
+    File
   
 
     
@@ -1330,14 +2491,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../horse-compression/" class="md-nav__link">
+      <a href="../response-cache/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Horse Compression
+    Response Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../horse-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Horse Wizard
   
 
     
@@ -1369,15 +2558,25 @@
     
     
     
+      
+      
+        
+          
+          
+        
+      
     
-    <li class="md-nav__item md-nav__item--nested">
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_5" >
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_1_5" id="__nav_4_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="">
             
   
   
@@ -1395,8 +2594,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1448,6 +2647,142 @@
     </li>
   
 
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequently asked questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI agents and skills
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -1484,10 +2819,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#pre-requisitos" class="md-nav__link">
+  <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⭕ Pré-requisitos
+        ⭕ Prerequisites
       
     </span>
   </a>
@@ -1495,10 +2830,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#instalacao" class="md-nav__link">
+  <a href="#installation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚙️ Instalação
+        ⚙️ Installation
       
     </span>
   </a>
@@ -1506,10 +2841,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#compatibilidade" class="md-nav__link">
+  <a href="#compatibility" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ✔️ Compatibilidade
+        ✔️ Compatibility
       
     </span>
   </a>
@@ -1517,10 +2852,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#inicio-rapido" class="md-nav__link">
+  <a href="#quick-start-all-routes-require-a-token" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚡️ Início Rápido
+        🤙 Quick start — all routes require a token
       
     </span>
   </a>
@@ -1528,22 +2863,55 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exemplos-de-uso" class="md-nav__link">
+  <a href="#per-route-use-only-some-routes-require-a-token" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🤙 Exemplos de Uso
+        🤙 Per-route use — only some routes require a token
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="🤙 Exemplos de Uso">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-thorsejwtconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚙️ Configuration — THorseJWTConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creating-a-token-delphi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating a token (Delphi)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#custom-payload-tmyclaims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom payload — TMyClaims
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Custom payload — TMyClaims">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#como-criar-um-token" class="md-nav__link">
+  <a href="#creating-a-token-with-the-custom-payload" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Como criar um token?
+        Creating a token with the custom payload
       
     </span>
   </a>
@@ -1551,10 +2919,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#como-criar-um-payload-personalizado" class="md-nav__link">
+  <a href="#reading-the-payload-via-reqsessiontmyclaims" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Como criar um Payload personalizado?
+        Reading the payload — via Req.Session&lt;TMyClaims&gt;
       
     </span>
   </a>
@@ -1562,32 +2930,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#como-criar-um-token-com-o-payload-personalizado" class="md-nav__link">
+  <a href="#reading-the-payload-via-reqservicesresolve-no-session-conflict" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Como criar um token com o Payload personalizado?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#como-ler-um-payload-personalizado" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Como ler um Payload personalizado
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#como-criar-rotas-publicas-e-privadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Como criar rotas públicas e privadas?
+        Reading the payload — via Req.Services.Resolve (no Session conflict)
       
     </span>
   </a>
@@ -1600,10 +2946,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#avisos" class="md-nav__link">
+  <a href="#order-in-the-chain" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚠️ Avisos
+        Order in the chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warnings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Warnings
       
     </span>
   </a>
@@ -1626,29 +2983,43 @@
                   
 
 
+  
+    <a href="https://github.com/HashLoad/horse-doc/edit/master/docs/middlewares/horse-jwt.en.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
 
-<h1 id="horse-jwt">Horse <abbr title="JSON Web Tokens">JWT</abbr></h1>
-<p>O <strong><a href="https://github.com/HashLoad/horse-jwt">Horse <abbr title="JSON Web Tokens">JWT</abbr></a></strong> é um middleware para você trabalhar com <strong><a href="https://jwt.io/"><abbr title="JSON Web Tokens">JWT</abbr></a></strong> em suas APIs.</p>
-<h2 id="pre-requisitos">⭕ Pré-requisitos</h2>
+
+<h1 id="horse-jwt">Horse <abbr title="JSON Web Tokens">JWT</abbr><a class="headerlink" href="#horse-jwt" title="Permanent link">&para;</a></h1>
+<p><strong><a href="https://github.com/HashLoad/horse-jwt">Horse <abbr title="JSON Web Tokens">JWT</abbr></a></strong> is Horse's <strong><a href="https://jwt.io/"><abbr title="JSON Web Tokens">JWT</abbr></a></strong> authentication middleware: it validates the token sent in the <code>Authorization</code> header and, if the token is valid, makes the payload available to the handler. It does not create tokens — token creation is done by your application, with the JOSE library (Delphi) — and it is not a login system: username/password validation remains your route's responsibility.</p>
+<ul>
+<li><strong>Version:</strong> 2.0.23</li>
+<li><strong>Repository:</strong> <a href="https://github.com/HashLoad/horse-jwt">HashLoad/horse-jwt</a></li>
+<li><strong>License:</strong> MIT</li>
+</ul>
+<h2 id="prerequisites">⭕ Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>The middleware depends on a <abbr title="JSON Web Tokens">JWT</abbr> library per compiler — Boss resolves the prerequisite when installing:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Delphi</label><label for="__tabbed_1_2">Lazarus</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ul>
-<li><a href="https://github.com/paolo-rossi/delphi-jose-jwt"><strong>delphi-jose-jwt</strong></a> - JOSE é um padrão que fornece uma abordagem geral para a assinatura e criptografia de qualquer conteúdo.</li>
+<li><a href="https://github.com/paolo-rossi/delphi-jose-jwt"><strong>delphi-jose-jwt</strong></a> — JOSE is the standard for signing and encrypting content.</li>
 </ul>
 </div>
 <div class="tabbed-block">
 <ul>
-<li><a href="https://github.com/andre-djsystem/hashlib4pascal"><strong>hashlib4pascal</strong></a> - é uma biblioteca de hashing Object Pascal lançada sob a licença MIT permissiva que fornece uma interface fácil de usar para computar hashes e somas de verificação de dados. Ele também suporta hash baseado em estado (incremental).</li>
+<li><a href="https://github.com/andre-djsystem/hashlib4pascal"><strong>hashlib4pascal</strong></a> — an Object Pascal hashing library, MIT licensed.</li>
 </ul>
 </div>
 </div>
 </div>
-<h2 id="instalacao">⚙️ Instalação</h2>
-<p>Você pode instalar facilmente utilizando o comando <a href="https://github.com/HashLoad/boss"><code>boss install</code></a>:</p>
+<h2 id="installation">⚙️ Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
+<p>You can install it easily with <a href="https://github.com/HashLoad/boss"><code>boss install</code></a>:</p>
 <div class="highlight"><pre><span></span><code>boss<span class="w"> </span>install<span class="w"> </span>horse-jwt
 </code></pre></div>
-<p>Ou, se você preferir instalar manualmente, basta adicionar as pastas em seu projeto, em <em>Project &gt; Options &gt; Resource Compiler &gt; Directories and Conditionals &gt; Include file search path</em>:</p>
+<p>Or, if you prefer to install it manually, add the folders to your project under <em>Project &gt; Options &gt; Resource Compiler &gt; Directories and Conditionals &gt; Include file search path</em>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Delphi</label><label for="__tabbed_2_2">Lazarus</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1676,7 +3047,7 @@
 </div>
 </div>
 </div>
-<h2 id="compatibilidade">✔️ Compatibilidade</h2>
+<h2 id="compatibility">✔️ Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1686,15 +3057,12 @@
 </thead>
 <tbody>
 <tr>
-<td>&nbsp;&nbsp;✔️</td>
-<td>&nbsp;&nbsp;&nbsp;✔️</td>
+<td>✔️</td>
+<td>✔️</td>
 </tr>
 </tbody>
 </table>
-<h2 id="inicio-rapido">⚡️ Início Rápido</h2>
-<ul>
-<li>Todas as solicitações precisam de autorização de token:</li>
-</ul>
+<h2 id="quick-start-all-routes-require-a-token">🤙 Quick start — all routes require a token<a class="headerlink" href="#quick-start-all-routes-require-a-token" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Delphi</label><label for="__tabbed_3_2">Lazarus</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1703,7 +3071,7 @@
 <span class="k">begin</span>
 <span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Use</span><span class="p">(</span><span class="n">HorseJWT</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="p">))</span><span class="o">;</span>
 
-<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Post</span><span class="p">(</span><span class="s">'ping'</span><span class="o">,</span>
+<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Post</span><span class="p">(</span><span class="s">'/ping'</span><span class="o">,</span>
 <span class="w">    </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
 <span class="w">    </span><span class="k">begin</span>
 <span class="w">      </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'pong'</span><span class="p">)</span><span class="o">;</span>
@@ -1738,16 +3106,16 @@
 </div>
 </div>
 </div>
-<ul>
-<li>Algumas rotas requerem autenticação:</li>
-</ul>
+<p>With global registration, <strong>every</strong> request without a valid token is rejected with <code>401 Unauthorized</code> and the handler does not run.</p>
+<h2 id="per-route-use-only-some-routes-require-a-token">🤙 Per-route use — only some routes require a token<a class="headerlink" href="#per-route-use-only-some-routes-require-a-token" title="Permanent link">&para;</a></h2>
+<p>Use <code>AddCallback</code> to apply the middleware only to the next route registered:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Delphi</label><label for="__tabbed_4_2">Lazarus</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="k">uses</span><span class="w"> </span><span class="n">Horse</span><span class="o">,</span><span class="w"> </span><span class="n">Horse</span><span class="o">.</span><span class="n">JWT</span><span class="o">;</span>
 
 <span class="k">begin</span>
-<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'ping'</span><span class="o">,</span>
+<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/ping'</span><span class="o">,</span>
 <span class="w">    </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
 <span class="w">    </span><span class="k">begin</span>
 <span class="w">      </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'pong'</span><span class="p">)</span><span class="o">;</span>
@@ -1755,7 +3123,7 @@
 
 <span class="w">  </span><span class="n">THorse</span>
 <span class="w">    </span><span class="o">.</span><span class="n">AddCallback</span><span class="p">(</span><span class="n">HorseJWT</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="p">))</span>
-<span class="w">    </span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'private'</span><span class="o">,</span>
+<span class="w">    </span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/private'</span><span class="o">,</span>
 <span class="w">      </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
 <span class="w">      </span><span class="k">begin</span>
 <span class="w">        </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'route private'</span><span class="p">)</span><span class="o">;</span>
@@ -1789,7 +3157,7 @@
 
 <span class="w">  </span><span class="n">THorse</span>
 <span class="w">    </span><span class="o">.</span><span class="n">AddCallback</span><span class="p">(</span><span class="n">HorseJWT</span><span class="p">(</span><span class="s">'my-private-key'</span><span class="p">))</span>
-<span class="w">    </span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'private'</span><span class="o">,</span><span class="w"> </span><span class="n">GetPrivate</span><span class="p">)</span><span class="o">;</span>
+<span class="w">    </span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/private'</span><span class="o">,</span><span class="w"> </span><span class="n">GetPrivate</span><span class="p">)</span><span class="o">;</span>
 
 <span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Listen</span><span class="p">(</span><span class="mi">9000</span><span class="p">)</span><span class="o">;</span>
 <span class="k">end</span><span class="o">.</span>
@@ -1797,43 +3165,113 @@
 </div>
 </div>
 </div>
-<h2 id="exemplos-de-uso">🤙 Exemplos de Uso</h2>
-<h4 id="como-criar-um-token">Como criar um token?</h4>
+<h2 id="configuration-thorsejwtconfig">⚙️ Configuration — <code>THorseJWTConfig</code><a class="headerlink" href="#configuration-thorsejwtconfig" title="Permanent link">&para;</a></h2>
+<p>Configuration is fluent, via <code>THorseJWTConfig.New</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SkipRoutes(['public'])</code></td>
+<td>Routes that do not require a token (the middleware normalizes the path with a leading <code>/</code>)</td>
+<td>No route skipped</td>
+</tr>
+<tr>
+<td><code>SessionClass(TMyClaims)</code></td>
+<td>Custom payload class (inherits from <code>TJWTClaims</code>); the payload is then read via <code>Req.Session&lt;TMyClaims&gt;</code></td>
+<td>Payload as <code>TJSONObject</code></td>
+</tr>
+<tr>
+<td><code>Header('X-Token')</code></td>
+<td>Header where the token is read</td>
+<td><code>Authorization</code></td>
+</tr>
+<tr>
+<td><code>IsRequiredSubject(True)</code></td>
+<td>Requires the <code>sub</code> claim in the token</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>IsRequiredIssuedAt(True)</code></td>
+<td>Requires the <code>iat</code> claim in the token</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>IsRequiredNotBefore(True)</code></td>
+<td>Requires the <code>nbf</code> claim in the token</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>IsRequiredExpirationTime(True)</code></td>
+<td>Requires the <code>exp</code> claim in the token</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>IsRequireAudience(True)</code></td>
+<td>Requires the <code>aud</code> claim in the token</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>ExpectedAudience(['api'])</code></td>
+<td>Accepted values for the <code>aud</code> claim</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>Example with public routes:</p>
+<div class="highlight"><pre><span></span><code><span class="n">THorse</span><span class="o">.</span><span class="n">Use</span><span class="p">(</span><span class="n">HorseJWT</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="o">,</span><span class="w"> </span><span class="n">THorseJWTConfig</span><span class="o">.</span><span class="k">New</span><span class="o">.</span><span class="n">SkipRoutes</span><span class="p">([</span><span class="s">'public'</span><span class="p">])))</span><span class="o">;</span>
+
+<span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/public'</span><span class="o">,</span>
+<span class="w">  </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
+<span class="w">  </span><span class="k">begin</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'public route'</span><span class="p">)</span><span class="o">;</span>
+<span class="w">  </span><span class="k">end</span><span class="p">)</span><span class="o">;</span>
+
+<span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/private'</span><span class="o">,</span>
+<span class="w">  </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
+<span class="w">  </span><span class="k">begin</span>
+<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'private route'</span><span class="p">)</span><span class="o">;</span>
+<span class="w">  </span><span class="k">end</span><span class="p">)</span><span class="o">;</span>
+</code></pre></div>
+<h2 id="creating-a-token-delphi">Creating a token (Delphi)<a class="headerlink" href="#creating-a-token-delphi" title="Permanent link">&para;</a></h2>
+<p>Token creation is done with <code>delphi-jose-jwt</code>, outside the middleware. The example below uses the SHA256 algorithm — the only one documented in the README:</p>
 <div class="highlight"><pre><span></span><code><span class="k">uses</span>
 <span class="w">  </span><span class="n">Horse</span><span class="o">,</span><span class="w"> </span><span class="n">Horse</span><span class="o">.</span><span class="n">JWT</span><span class="o">,</span>
 <span class="w">  </span><span class="n">JOSE</span><span class="o">.</span><span class="n">Core</span><span class="o">.</span><span class="n">JWT</span><span class="o">,</span><span class="w"> </span><span class="n">JOSE</span><span class="o">.</span><span class="n">Core</span><span class="o">.</span><span class="n">Builder</span><span class="o">,</span>
 <span class="w">  </span><span class="n">System</span><span class="o">.</span><span class="n">DateUtils</span><span class="o">,</span><span class="w"> </span><span class="n">System</span><span class="o">.</span><span class="n">SysUtils</span><span class="o">;</span>
 
 <span class="k">begin</span>
-<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Post</span><span class="p">(</span><span class="s">'create-token'</span><span class="o">,</span>
+<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Post</span><span class="p">(</span><span class="s">'/create-token'</span><span class="o">,</span>
 <span class="w">    </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
 <span class="w">    </span><span class="k">var</span>
 <span class="w">      </span><span class="n">LJWT</span><span class="o">:</span><span class="w"> </span><span class="n">TJWT</span><span class="o">;</span>
-<span class="w">      </span><span class="n">LToken</span><span class="o">:</span><span class="w"> </span><span class="k">String</span><span class="o">;</span>
+<span class="w">      </span><span class="n">LToken</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
 <span class="w">    </span><span class="k">begin</span>
 <span class="w">      </span><span class="n">LJWT</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TJWT</span><span class="o">.</span><span class="n">Create</span><span class="p">()</span><span class="o">;</span>
 <span class="w">      </span><span class="k">try</span>
-<span class="w">        </span><span class="c1">// Entre com os dados do Payload</span>
+<span class="w">        </span><span class="c1">// Payload data</span>
 <span class="w">        </span><span class="n">LJWT</span><span class="o">.</span><span class="n">Claims</span><span class="o">.</span><span class="n">Expiration</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">IncHour</span><span class="p">(</span><span class="nb">Now</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">;</span>
 
-<span class="w">        </span><span class="c1">// Gerando do Token</span>
+<span class="w">        </span><span class="c1">// Generating the token</span>
 <span class="w">        </span><span class="n">LToken</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TJOSE</span><span class="o">.</span><span class="n">SHA256CompactToken</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="o">,</span><span class="w"> </span><span class="n">LJWT</span><span class="p">)</span><span class="o">;</span>
 <span class="w">      </span><span class="k">finally</span>
 <span class="w">        </span><span class="nb">FreeAndNil</span><span class="p">(</span><span class="n">LJWT</span><span class="p">)</span><span class="o">;</span>
 <span class="w">      </span><span class="k">end</span><span class="o">;</span>
 
-<span class="w">      </span><span class="c1">// Enviando o Token</span>
+<span class="w">      </span><span class="c1">// Sending the token</span>
 <span class="w">      </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="n">LToken</span><span class="p">)</span><span class="o">;</span>
 <span class="w">    </span><span class="k">end</span><span class="p">)</span><span class="o">;</span>
 
 <span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Listen</span><span class="p">(</span><span class="mi">9000</span><span class="p">)</span><span class="o">;</span>
 <span class="k">end</span><span class="o">.</span>
 </code></pre></div>
-<h4 id="como-criar-um-payload-personalizado">Como criar um Payload personalizado?</h4>
-<ul>
-<li>Aqui está um exemplo de uma classe de Payload personalizada.</li>
-<li>Para os exemplos a seguir, é necessário usar esta classe.</li>
-</ul>
+<h2 id="custom-payload-tmyclaims">Custom payload — <code>TMyClaims</code><a class="headerlink" href="#custom-payload-tmyclaims" title="Permanent link">&para;</a></h2>
+<p>To read your own token fields (id, name, email...), create a claims class inheriting from <code>TJWTClaims</code>. This class is used in all the examples below:</p>
 <div class="highlight"><pre><span></span><code><span class="k">unit</span><span class="w"> </span><span class="n">MyClaims</span><span class="o">;</span>
 
 <span class="k">interface</span>
@@ -1892,49 +3330,47 @@
 
 <span class="k">end</span><span class="o">.</span>
 </code></pre></div>
-<h4 id="como-criar-um-token-com-o-payload-personalizado">Como criar um token com o Payload personalizado?</h4>
+<h3 id="creating-a-token-with-the-custom-payload">Creating a token with the custom payload<a class="headerlink" href="#creating-a-token-with-the-custom-payload" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="k">uses</span>
 <span class="w">  </span><span class="n">Horse</span><span class="o">,</span><span class="w"> </span><span class="n">Horse</span><span class="o">.</span><span class="n">JWT</span><span class="o">,</span>
-
 <span class="w">  </span><span class="n">MyClaims</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s">'MyClaims.pas'</span><span class="o">,</span>
-
 <span class="w">  </span><span class="n">JOSE</span><span class="o">.</span><span class="n">Core</span><span class="o">.</span><span class="n">JWT</span><span class="o">,</span><span class="w"> </span><span class="n">JOSE</span><span class="o">.</span><span class="n">Core</span><span class="o">.</span><span class="n">Builder</span><span class="o">,</span>
 <span class="w">  </span><span class="n">System</span><span class="o">.</span><span class="n">DateUtils</span><span class="o">,</span><span class="w"> </span><span class="n">System</span><span class="o">.</span><span class="n">SysUtils</span><span class="o">;</span>
 
 <span class="k">begin</span>
-<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Post</span><span class="p">(</span><span class="s">'create-token'</span><span class="o">,</span>
-<span class="w">  </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
-<span class="w">  </span><span class="k">var</span>
-<span class="w">    </span><span class="n">LJWT</span><span class="o">:</span><span class="w"> </span><span class="n">TJWT</span><span class="o">;</span>
-<span class="w">    </span><span class="n">LClaims</span><span class="o">:</span><span class="w"> </span><span class="n">TMyClaims</span><span class="o">;</span>
-<span class="w">    </span><span class="n">LToken</span><span class="o">:</span><span class="w"> </span><span class="k">String</span><span class="o">;</span>
-<span class="w">  </span><span class="k">begin</span>
-<span class="w">    </span><span class="c1">// Adicionar a Classe</span>
-<span class="w">    </span><span class="n">LJWT</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TJWT</span><span class="o">.</span><span class="n">Create</span><span class="p">(</span><span class="n">TMyClaims</span><span class="p">)</span><span class="o">;</span>
-<span class="w">    </span><span class="k">try</span>
-<span class="w">      </span><span class="c1">// Casting usando a classe</span>
-<span class="w">      </span><span class="n">LClaims</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TMyClaims</span><span class="p">(</span><span class="n">LJWT</span><span class="o">.</span><span class="n">Claims</span><span class="p">)</span><span class="o">;</span>
+<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Post</span><span class="p">(</span><span class="s">'/create-token'</span><span class="o">,</span>
+<span class="w">    </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
+<span class="w">    </span><span class="k">var</span>
+<span class="w">      </span><span class="n">LJWT</span><span class="o">:</span><span class="w"> </span><span class="n">TJWT</span><span class="o">;</span>
+<span class="w">      </span><span class="n">LClaims</span><span class="o">:</span><span class="w"> </span><span class="n">TMyClaims</span><span class="o">;</span>
+<span class="w">      </span><span class="n">LToken</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
+<span class="w">    </span><span class="k">begin</span>
+<span class="w">      </span><span class="c1">// Inform the claims class</span>
+<span class="w">      </span><span class="n">LJWT</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TJWT</span><span class="o">.</span><span class="n">Create</span><span class="p">(</span><span class="n">TMyClaims</span><span class="p">)</span><span class="o">;</span>
+<span class="w">      </span><span class="k">try</span>
+<span class="w">        </span><span class="n">LClaims</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TMyClaims</span><span class="p">(</span><span class="n">LJWT</span><span class="o">.</span><span class="n">Claims</span><span class="p">)</span><span class="o">;</span>
 
-<span class="w">      </span><span class="c1">// Entre com os dados do Payload</span>
-<span class="w">      </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Expiration</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">IncHour</span><span class="p">(</span><span class="nb">Now</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">;</span>
-<span class="w">      </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Id</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">'1'</span><span class="o">;</span>
-<span class="w">      </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Name</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">'Horse'</span><span class="o">;</span>
-<span class="w">      </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Email</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">'horse@jwt.com'</span><span class="o">;</span>
+<span class="w">        </span><span class="c1">// Payload data</span>
+<span class="w">        </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Expiration</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">IncHour</span><span class="p">(</span><span class="nb">Now</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">;</span>
+<span class="w">        </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Id</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">'1'</span><span class="o">;</span>
+<span class="w">        </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Name</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">'Horse'</span><span class="o">;</span>
+<span class="w">        </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Email</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">'horse@jwt.com'</span><span class="o">;</span>
 
-<span class="w">      </span><span class="c1">// Gerando o token</span>
-<span class="w">      </span><span class="n">LToken</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TJOSE</span><span class="o">.</span><span class="n">SHA256CompactToken</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="o">,</span><span class="w"> </span><span class="n">LJWT</span><span class="p">)</span><span class="o">;</span>
-<span class="w">    </span><span class="k">finally</span>
-<span class="w">      </span><span class="nb">FreeAndNil</span><span class="p">(</span><span class="n">LJWT</span><span class="p">)</span><span class="o">;</span>
-<span class="w">    </span><span class="k">end</span><span class="o">;</span>
+<span class="w">        </span><span class="c1">// Generating the token</span>
+<span class="w">        </span><span class="n">LToken</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TJOSE</span><span class="o">.</span><span class="n">SHA256CompactToken</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="o">,</span><span class="w"> </span><span class="n">LJWT</span><span class="p">)</span><span class="o">;</span>
+<span class="w">      </span><span class="k">finally</span>
+<span class="w">        </span><span class="nb">FreeAndNil</span><span class="p">(</span><span class="n">LJWT</span><span class="p">)</span><span class="o">;</span>
+<span class="w">      </span><span class="k">end</span><span class="o">;</span>
 
-<span class="w">    </span><span class="c1">// Enviando o token</span>
-<span class="w">    </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="n">LToken</span><span class="p">)</span><span class="o">;</span>
-<span class="w">  </span><span class="k">end</span><span class="p">)</span><span class="o">;</span>
+<span class="w">      </span><span class="c1">// Sending the token</span>
+<span class="w">      </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="n">LToken</span><span class="p">)</span><span class="o">;</span>
+<span class="w">    </span><span class="k">end</span><span class="p">)</span><span class="o">;</span>
 
 <span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Listen</span><span class="p">(</span><span class="mi">9000</span><span class="p">)</span><span class="o">;</span>
 <span class="k">end</span><span class="o">.</span>
 </code></pre></div>
-<h4 id="como-ler-um-payload-personalizado">Como ler um Payload personalizado</h4>
+<h3 id="reading-the-payload-via-reqsessiontmyclaims">Reading the payload — via <code>Req.Session&lt;TMyClaims&gt;</code><a class="headerlink" href="#reading-the-payload-via-reqsessiontmyclaims" title="Permanent link">&para;</a></h3>
+<p>Inform the class with <code>SessionClass</code> when registering the middleware and read the payload in the route:</p>
 <div class="highlight"><pre><span></span><code><span class="k">uses</span>
 <span class="w">  </span><span class="n">Horse</span><span class="o">,</span><span class="w"> </span><span class="n">Horse</span><span class="o">.</span><span class="n">JWT</span><span class="o">,</span>
 <span class="w">  </span><span class="n">MyClaims</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s">'MyClaims.pas'</span><span class="o">,</span>
@@ -1942,100 +3378,81 @@
 
 <span class="k">begin</span>
 <span class="w">  </span><span class="n">THorse</span>
-<span class="w">    </span><span class="o">.</span><span class="n">AddCallback</span><span class="p">(</span><span class="n">HorseJWT</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="o">,</span><span class="w"> </span><span class="n">TMyClaims</span><span class="p">))</span><span class="w"> </span><span class="c1">// Adicionar a classe do Payload customizado</span>
-<span class="w">    </span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'ping'</span><span class="o">,</span>
+<span class="w">    </span><span class="o">.</span><span class="n">AddCallback</span><span class="p">(</span><span class="n">HorseJWT</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="o">,</span><span class="w"> </span><span class="n">THorseJWTConfig</span><span class="o">.</span><span class="k">New</span><span class="o">.</span><span class="n">SessionClass</span><span class="p">(</span><span class="n">TMyClaims</span><span class="p">)))</span>
+<span class="w">    </span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/ping'</span><span class="o">,</span>
 <span class="w">      </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
 <span class="w">      </span><span class="k">var</span>
 <span class="w">        </span><span class="n">LClaims</span><span class="o">:</span><span class="w"> </span><span class="n">TMyClaims</span><span class="o">;</span>
 <span class="w">        </span><span class="n">LId</span><span class="o">,</span><span class="w"> </span><span class="n">LName</span><span class="o">,</span><span class="w"> </span><span class="n">LEmail</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
 <span class="w">      </span><span class="k">begin</span>
-<span class="w">        </span><span class="c1">// Pegando as informações do Payload pela sessão</span>
+<span class="w">        </span><span class="c1">// Getting the payload information from the session</span>
 <span class="w">        </span><span class="n">LClaims</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Session</span><span class="o">&lt;</span><span class="n">TMyClaims</span><span class="o">&gt;;</span>
 
 <span class="w">        </span><span class="n">LId</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Id</span><span class="o">;</span>
 <span class="w">        </span><span class="n">LName</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Name</span><span class="o">;</span>
 <span class="w">        </span><span class="n">LEmail</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Email</span><span class="o">;</span>
 
-<span class="w">        </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="nb">Format</span><span class="p">(</span><span class="s">'Eu sou %s e este é meu email %s'</span><span class="o">,</span><span class="p">[</span><span class="n">LName</span><span class="o">,</span><span class="w"> </span><span class="n">LEmail</span><span class="p">]))</span><span class="o">;</span>
+<span class="w">        </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="nb">Format</span><span class="p">(</span><span class="s">'I am %s and this is my email %s'</span><span class="o">,</span><span class="w"> </span><span class="p">[</span><span class="n">LName</span><span class="o">,</span><span class="w"> </span><span class="n">LEmail</span><span class="p">]))</span><span class="o">;</span>
 <span class="w">      </span><span class="k">end</span><span class="p">)</span><span class="o">;</span>
 
 <span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Listen</span><span class="p">(</span><span class="mi">9000</span><span class="p">)</span><span class="o">;</span>
 <span class="k">end</span><span class="o">.</span>
 </code></pre></div>
-<h4 id="como-criar-rotas-publicas-e-privadas">Como criar rotas públicas e privadas?</h4>
+<h3 id="reading-the-payload-via-reqservicesresolve-no-session-conflict">Reading the payload — via <code>Req.Services.Resolve</code> (no <code>Session</code> conflict)<a class="headerlink" href="#reading-the-payload-via-reqservicesresolve-no-session-conflict" title="Permanent link">&para;</a></h3>
+<p>If your application already uses <code>Req.Session</code> for other purposes (database sessions, its own profiles, etc.), read the payload from the dependency-injection container instead of the session:</p>
 <div class="highlight"><pre><span></span><code><span class="k">uses</span>
 <span class="w">  </span><span class="n">Horse</span><span class="o">,</span><span class="w"> </span><span class="n">Horse</span><span class="o">.</span><span class="n">JWT</span><span class="o">,</span>
-
 <span class="w">  </span><span class="n">MyClaims</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s">'MyClaims.pas'</span><span class="o">,</span>
-
-<span class="w">  </span><span class="n">JOSE</span><span class="o">.</span><span class="n">Core</span><span class="o">.</span><span class="n">JWT</span><span class="o">,</span><span class="w"> </span><span class="n">JOSE</span><span class="o">.</span><span class="n">Core</span><span class="o">.</span><span class="n">Builder</span><span class="o">,</span>
-<span class="w">  </span><span class="n">System</span><span class="o">.</span><span class="n">DateUtils</span><span class="o">,</span><span class="w"> </span><span class="n">System</span><span class="o">.</span><span class="n">SysUtils</span><span class="o">;</span>
+<span class="w">  </span><span class="n">System</span><span class="o">.</span><span class="n">SysUtils</span><span class="o">;</span>
 
 <span class="k">begin</span>
-<span class="w">  </span><span class="c1">// Criar token</span>
-<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Post</span><span class="p">(</span><span class="s">'create-token'</span><span class="o">,</span>
-<span class="w">    </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
-<span class="w">    </span><span class="k">var</span>
-<span class="w">      </span><span class="n">LJWT</span><span class="o">:</span><span class="w"> </span><span class="n">TJWT</span><span class="o">;</span>
-<span class="w">      </span><span class="n">LClaims</span><span class="o">:</span><span class="w"> </span><span class="n">TMyClaims</span><span class="o">;</span>
-<span class="w">      </span><span class="n">LToken</span><span class="o">:</span><span class="w"> </span><span class="k">String</span><span class="o">;</span>
-<span class="w">    </span><span class="k">begin</span>
-<span class="w">      </span><span class="c1">// Adicionar a classe</span>
-<span class="w">      </span><span class="n">LJWT</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TJWT</span><span class="o">.</span><span class="n">Create</span><span class="p">(</span><span class="n">TMyClaims</span><span class="p">)</span><span class="o">;</span>
-<span class="w">      </span><span class="k">try</span>
-<span class="w">        </span><span class="c1">// Casting usando a classe</span>
-<span class="w">        </span><span class="n">LClaims</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TMyClaims</span><span class="p">(</span><span class="n">LJWT</span><span class="o">.</span><span class="n">Claims</span><span class="p">)</span><span class="o">;</span>
-
-<span class="w">        </span><span class="c1">// Entrar com os dados do Payload</span>
-<span class="w">        </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Expiration</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">IncHour</span><span class="p">(</span><span class="nb">Now</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">;</span>
-<span class="w">        </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Id</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">'1'</span><span class="o">;</span>
-<span class="w">        </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Name</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">'Horse'</span><span class="o">;</span>
-<span class="w">        </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Email</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">'horse@jwt.com'</span><span class="o">;</span>
-
-<span class="w">        </span><span class="c1">// Gerar o token</span>
-<span class="w">        </span><span class="n">LToken</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">TJOSE</span><span class="o">.</span><span class="n">SHA256CompactToken</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="o">,</span><span class="w"> </span><span class="n">LJWT</span><span class="p">)</span><span class="o">;</span>
-<span class="w">      </span><span class="k">finally</span>
-<span class="w">        </span><span class="nb">FreeAndNil</span><span class="p">(</span><span class="n">LJWT</span><span class="p">)</span><span class="o">;</span>
-<span class="w">      </span><span class="k">end</span><span class="o">;</span>
-
-<span class="w">      </span><span class="c1">// Enviar o token</span>
-<span class="w">      </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="n">LToken</span><span class="p">)</span><span class="o">;</span>
-<span class="w">    </span><span class="k">end</span><span class="p">)</span><span class="o">;</span>
-
-<span class="w">  </span><span class="c1">// Rota publica</span>
-<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'public'</span><span class="o">,</span>
-<span class="w">    </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
-<span class="w">    </span><span class="k">begin</span>
-<span class="w">      </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'Route public'</span><span class="p">)</span><span class="o">;</span>
-<span class="w">    </span><span class="k">end</span><span class="p">)</span><span class="o">;</span>
-
-<span class="w">  </span><span class="c1">// Rota privada</span>
 <span class="w">  </span><span class="n">THorse</span>
-<span class="w">    </span><span class="o">.</span><span class="n">AddCallback</span><span class="p">(</span><span class="n">HorseJWT</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="o">,</span><span class="w"> </span><span class="n">TMyClaims</span><span class="p">))</span><span class="w"> </span><span class="c1">// Adicionar a classe do Payload customizado</span>
-<span class="w">    </span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'private'</span><span class="o">,</span>
+<span class="w">    </span><span class="o">.</span><span class="n">AddCallback</span><span class="p">(</span><span class="n">HorseJWT</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="o">,</span><span class="w"> </span><span class="n">THorseJWTConfig</span><span class="o">.</span><span class="k">New</span><span class="o">.</span><span class="n">SessionClass</span><span class="p">(</span><span class="n">TMyClaims</span><span class="p">)))</span>
+<span class="w">    </span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/ping'</span><span class="o">,</span>
 <span class="w">      </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
 <span class="w">      </span><span class="k">var</span>
 <span class="w">        </span><span class="n">LClaims</span><span class="o">:</span><span class="w"> </span><span class="n">TMyClaims</span><span class="o">;</span>
-<span class="w">        </span><span class="n">LId</span><span class="o">,</span><span class="w"> </span><span class="n">LName</span><span class="o">,</span><span class="w"> </span><span class="n">LEmail</span><span class="o">:</span><span class="w"> </span><span class="k">string</span><span class="o">;</span>
 <span class="w">      </span><span class="k">begin</span>
-<span class="w">        </span><span class="c1">// Pegando as informações do Payload pela sessão</span>
-<span class="w">        </span><span class="n">LClaims</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Session</span><span class="o">&lt;</span><span class="n">TMyClaims</span><span class="o">&gt;;</span>
+<span class="w">        </span><span class="c1">// Reading the claims from the services container, not from the session</span>
+<span class="w">        </span><span class="n">LClaims</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Services</span><span class="o">.</span><span class="n">Resolve</span><span class="p">(</span><span class="n">TMyClaims</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">TMyClaims</span><span class="o">;</span>
 
-<span class="w">        </span><span class="n">LId</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Id</span><span class="o">;</span>
-<span class="w">        </span><span class="n">LName</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Name</span><span class="o">;</span>
-<span class="w">        </span><span class="n">LEmail</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Email</span><span class="o">;</span>
-
-<span class="w">        </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="nb">Format</span><span class="p">(</span><span class="s">'Eu sou %s e este é meu email %s'</span><span class="o">,</span><span class="w"> </span><span class="p">[</span><span class="n">LName</span><span class="o">,</span><span class="w"> </span><span class="n">LEmail</span><span class="p">]))</span><span class="o">;</span>
+<span class="w">        </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="nb">Format</span><span class="p">(</span><span class="s">'Hello %s, your email is %s'</span><span class="o">,</span><span class="w"> </span><span class="p">[</span><span class="n">LClaims</span><span class="o">.</span><span class="n">Name</span><span class="o">,</span><span class="w"> </span><span class="n">LClaims</span><span class="o">.</span><span class="n">Email</span><span class="p">]))</span><span class="o">;</span>
 <span class="w">      </span><span class="k">end</span><span class="p">)</span><span class="o">;</span>
 
 <span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Listen</span><span class="p">(</span><span class="mi">9000</span><span class="p">)</span><span class="o">;</span>
 <span class="k">end</span><span class="o">.</span>
 </code></pre></div>
-<h2 id="avisos">⚠️ Avisos</h2>
+<p>Without <code>SessionClass</code>, the payload is registered as a <code>TJSONObject</code> and is read the same way:</p>
+<div class="highlight"><pre><span></span><code><span class="k">uses</span>
+<span class="w">  </span><span class="n">Horse</span><span class="o">,</span><span class="w"> </span><span class="n">Horse</span><span class="o">.</span><span class="n">JWT</span><span class="o">,</span>
+<span class="w">  </span><span class="n">System</span><span class="o">.</span><span class="n">JSON</span><span class="o">,</span>
+<span class="w">  </span><span class="n">System</span><span class="o">.</span><span class="n">SysUtils</span><span class="o">;</span>
+
+<span class="k">begin</span>
+<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Use</span><span class="p">(</span><span class="n">HorseJWT</span><span class="p">(</span><span class="s">'MY-PASSWORD'</span><span class="p">))</span><span class="o">;</span>
+
+<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Get</span><span class="p">(</span><span class="s">'/ping'</span><span class="o">,</span>
+<span class="w">    </span><span class="k">procedure</span><span class="p">(</span><span class="n">Req</span><span class="o">:</span><span class="w"> </span><span class="n">THorseRequest</span><span class="o">;</span><span class="w"> </span><span class="n">Res</span><span class="o">:</span><span class="w"> </span><span class="n">THorseResponse</span><span class="o">;</span><span class="w"> </span><span class="n">Next</span><span class="o">:</span><span class="w"> </span><span class="n">TProc</span><span class="p">)</span>
+<span class="w">    </span><span class="k">var</span>
+<span class="w">      </span><span class="n">LClaims</span><span class="o">:</span><span class="w"> </span><span class="n">TJSONObject</span><span class="o">;</span>
+<span class="w">    </span><span class="k">begin</span>
+<span class="w">      </span><span class="n">LClaims</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Req</span><span class="o">.</span><span class="n">Services</span><span class="o">.</span><span class="n">Resolve</span><span class="p">(</span><span class="n">TJSONObject</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">TJSONObject</span><span class="o">;</span>
+
+<span class="w">      </span><span class="n">Res</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span><span class="s">'Subject: '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LClaims</span><span class="o">.</span><span class="n">GetValue</span><span class="p">(</span><span class="s">'sub'</span><span class="p">)</span><span class="o">.</span><span class="n">Value</span><span class="p">)</span><span class="o">;</span>
+<span class="w">    </span><span class="k">end</span><span class="p">)</span><span class="o">;</span>
+
+<span class="w">  </span><span class="n">THorse</span><span class="o">.</span><span class="n">Listen</span><span class="p">(</span><span class="mi">9000</span><span class="p">)</span><span class="o">;</span>
+<span class="k">end</span><span class="o">.</span>
+</code></pre></div>
+<h2 id="order-in-the-chain">Order in the chain<a class="headerlink" href="#order-in-the-chain" title="Permanent link">&para;</a></h2>
+<p><abbr title="JSON Web Tokens">JWT</abbr> is an authentication middleware: register it <strong>after</strong> <code>Jhonson</code> (so the body is already parsed when the handler runs) and close to the handler, as in the typical composition — <code>HandleException → Logger → CORS → Jhonson → JWT</code>. Routes registered before an <code>AddCallback</code> do not go through the middleware; see <a href="../using-middlewares/">Using middlewares</a>.</p>
+<h2 id="warnings">⚠️ Warnings<a class="headerlink" href="#warnings" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Link para o repositório: <a href="https://github.com/HashLoad/horse-jwt">https://github.com/HashLoad/horse-jwt</a>.</li>
-<li>Caso tenha alguma sugestão, envie um <strong>Pull Request</strong>.</li>
-<li>O <code>horse-jwt</code> é gratuito e Open Source, está licenciado pela <a href="https://github.com/HashLoad/horse-jwt/blob/master/LICENSE">MIT License</a>.</li>
+<li>Keep the secret (<code>'MY-PASSWORD'</code> in the examples) out of the source code — in an environment variable or a secrets vault. Whoever has the secret can sign any token.</li>
+<li>The middleware's README documents only the SHA256 algorithm for token creation; other algorithms are not documented here.</li>
+<li>Repository link: <a href="https://github.com/HashLoad/horse-jwt">https://github.com/HashLoad/horse-jwt</a>.</li>
+<li>If you have any suggestions, send a <strong>Pull Request</strong>.</li>
+<li><code>horse-jwt</code> is free and open source, licensed under the <a href="https://github.com/HashLoad/horse-jwt/blob/master/LICENSE">MIT License</a>.</li>
 </ul>
 
 
@@ -2057,16 +3474,68 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
         
       </main>
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../jhonson/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Jhonson">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Jhonson
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../horse-cors/" class="md-footer__link md-footer__link--next" aria-label="Next: Horse CORS">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Horse CORS
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; HashLoad
+    </div>
   
   
     Made with
@@ -2127,7 +3596,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["header.autohide", "search.seggest", "search.highlight", "contents.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "header.autohide", "search.suggest", "search.highlight", "content.action.edit", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>

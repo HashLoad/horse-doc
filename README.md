@@ -1,94 +1,134 @@
-# horse-mkdocs
+# horse-doc
 
-This is a how-to document Horse based on mkdocs (Python)
+Official documentation for [Horse](https://github.com/HashLoad/horse) — a fast, minimalist, Express-inspired web framework for Delphi and Free Pascal (Lazarus).
 
-Check out the **pt-br** readme version on [leiame.md](LEIAME.md)
+The published site is **https://hashload.github.io/horse-doc/** — Portuguese at `/`, English at `/en/`.
 
-To generate this documentation Python 3.6 (ou newer) is needed
+This repository contains only the documentation source. The framework itself lives in [HashLoad/horse](https://github.com/HashLoad/horse).
 
-If you does not have Python installed check it out on [Python Installation Tutorial] (Python.md)
+> 🇧🇷 Read this file in Portuguese: [LEIAME.md](LEIAME.md)
 
-Create an virtual environment (recommended) or just type `pip install -r requirements.txt`
+## How the site is built
 
-## Setup
+- [MkDocs](https://www.mkdocs.org/) 1.6.1 with the [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme 9.7.7
+- [mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n) 1.3.1 for the two languages — Portuguese is the default language, English is the translation
+- Every page exists in both languages: `docs/page.md` (pt) and `docs/page.en.md` (en). The plugin builds both languages together in a single run.
 
-1. Using virtual environment
+## Requirements
 
-To use a virtual **env**, first of all, install **virtualenv** lib by cmd `pip install virtualenv`
-Then generate the virtual **env** with following script.
+- **Python 3.12** or newer (the CI workflows use Python 3.12 — see `.github/workflows/blank.yml`)
+- `pip` (ships with Python)
+- No other tooling is needed: the virtual environment uses Python's built-in `venv` module.
 
-```shell
-#On Windows
->virtualenv venv
->"venv/Scripts/>activate.bat"
+## Run locally
 
->(venv) pip install -r requirements.txt
->(venv) mkdocs serve -a localhost:8082
+```bash
+# 1. Clone the repository
+git clone https://github.com/HashLoad/horse-doc.git
+cd horse-doc
+
+# 2. Create and activate a virtual environment
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS / Linux:
+# source .venv/bin/activate
+
+# 3. Install the dependencies
+pip install -r requirements.txt
+
+# 4. Start the local server (live reload on every save)
+mkdocs serve
 ```
 
-!!! This setup just allows you to work with one translation per time
-I did not solve thid translation feature at all, feel free to share if you have any suggestion.
+Open **http://127.0.0.1:8000** in your browser. That is the MkDocs default address — no custom port is needed.
 
-It will show a tag **(venv)** on left side of the console, indicating that the virtual **env** is activated.
-At this point, the documentation server should be running on port 8082.
+To serve on another address, pass it explicitly, for example `mkdocs serve -a localhost:8080`.
 
-2. Without using virtual **env**
+## Build
 
-In this case, that's recommended to add the python into environmental variables
-The application will install all python packages into the same default folder that's python installed on
-
-```shell
-> py -m pip install -r requirements.txt
->mkdocs serve -a localhost:8082
+```bash
+mkdocs build
 ```
 
-![](Screen.PNG)
+This generates the static site in `site/`. The directory is ignored by git (see `.gitignore`) — it is a build artifact, never committed.
 
-## How to build
+To catch warnings (broken internal links, missing pages) before opening a pull request, run the strict build locally:
 
-Before you contribute acess owr [Conduct Guide]
-Any help is welcome:
-Creating a translation
-Solving issues
-Creating new pages with new topics
-Includding links and references to tutoriais and articles (no comercial content allowed)
-Reviewing the pages
-Repairing bugs or suggesting new approachs
-etc..
+```bash
+mkdocs build --strict
+```
 
-Take a look at oppened issues https://github.com/HashLoad/horse-doc/issues
-Check out the languages that was not translated yet
+## How the site is published
 
-## Improving contributions
+Publishing is automatic — nobody deploys by hand:
 
-Create clear examples  
-Format code as code [link]  
-Generate images PNG or Gifs [link]  
-Create diagrams with https://mermaid-js.github.io/mermaid/ [link]  
-Use advanced features of mk-docs [link]  
-See more. [link]
+| Event | Workflow | What happens |
+|---|---|---|
+| Push to `master` | `.github/workflows/blank.yml` | Installs `requirements.txt`, runs `mkdocs build`, then `mkdocs gh-deploy --force`, which publishes the result to the `gh-pages` branch (GitHub Pages). |
+| Pull request to `master` | `.github/workflows/build-check.yml` | Installs `requirements.txt` and runs `mkdocs build`. It only checks that the site builds — it never publishes anything. A failing build blocks the PR. |
 
-## Issue guidelines
+In short: merge to `master` and the site updates by itself within a few minutes.
 
-Anyone and everyone is welcome to contribute. Please take a moment to review the guidelines for contributing.
+## Add a new page
 
-This file CONTRIBUTING.md provides a generic set of guidelines for developers to adapt and include in their own GitHub repositories, thereby taking advantage of GitHub's integration with contributing guidelines.
+Every page must exist in **both languages** — a page without its translation is not accepted. The `mkdocs-static-i18n` plugin falls back to the Portuguese content for pages missing an `.en.md` file, so an untranslated page would silently show up in Portuguese on the English site.
 
-The section below can be included in your README to improve the visibility of your contribution guidelines.
+1. Create the two files, with the same structure and an H1 title in each language:
+   - `docs/<path>/my-page.md` — Portuguese (default language, no suffix)
+   - `docs/<path>/my-page.en.md` — English
+2. Add the page **once** to the `nav` in `mkdocs.yml` (the nav is written in Portuguese; the English page title comes from the H1 of the `.en.md` file):
+   ```yaml
+   nav:
+     - Guide:
+         - routing.md
+         - guide/my-page.md
+   ```
+3. If you created a **new section**, translate its title in the `nav_translations` of the `en` locale, in the `i18n` plugin block of `mkdocs.yml`:
+   ```yaml
+   plugins:
+     - i18n:
+         languages:
+           - locale: en
+             nav_translations:
+               Guide: "Guide"
+               My New Section: "My New Section"
+   ```
+4. Never create `*.pt.md` files — Portuguese is the default language and uses no suffix.
+5. Run `mkdocs serve` and check both `/my-page/` and `/en/my-page/` before opening the PR.
 
-If you think this guide can be improved, please let me know.
+### Where pages live
 
-🐞 Bug reports
-💡 Feature requests
-🚀 Pull requests
+| Directory | Contents |
+|---|---|
+| `docs/` | Pages at the site root: home, getting started, guides (`guide/`), API reference (`api/`), providers (`providers/`, hub at `providers.md`), FAQ |
+| `docs/middlewares/` | Middleware pages (catalog, concept guides, one page per middleware) |
+| `docs/assets/` | Images used by the pages (e.g. the Horse logo) |
+| `includes/` | Snippets shared by the pages (abbreviations, included with `--8<--`) |
 
-Fork this project on https://github.com/HashLoad/horse-doc
-Give your contrubution and create a Pull Request for `HashLoad/horse-doc`
+## Repository structure
 
-## Todo list
+| Path | What it is |
+|---|---|
+| `docs/` | All documentation pages (Markdown, pt + en) |
+| `includes/` | Shared snippets included in the pages |
+| `mkdocs.yml` | Site configuration: theme, plugins (including i18n), `nav`, `nav_translations` |
+| `requirements.txt` | Pinned Python dependencies (`mkdocs==1.6.1`, `mkdocs-material==9.7.7`, `mkdocs-material-extensions==1.3.1`, `mkdocs-static-i18n==1.3.1`) |
+| `.github/workflows/blank.yml` | Deploy to GitHub Pages on push to `master` |
+| `.github/workflows/build-check.yml` | Build check on pull requests to `master` |
+| `README.md` | This file (English) |
+| `LEIAME.md` | Same content in Portuguese |
 
-[x] Checkout the [Guidelines](https://github.com/HashLoad/horse-doc/blob/master/docs/guidelines.md) 
-[ ] Write tutorials how to create documentation  
-[ ] a) Create diagrams with https://mermaid-js.github.io/mermaid/ [link]  
-[ ] b) Use advanced features of mk-docs [link]  
-[ ] c) Working with openned issues [link]
+## Contributing
+
+See the [Contributing guide](https://hashload.github.io/horse-doc/guidelines/) (source: [`docs/guidelines.md`](docs/guidelines.md)).
+
+The short version: fork the repository, create a branch, make your change (in both languages, as described above), check that `mkdocs build` passes, and open a pull request to `master`.
+
+## Community
+
+- **Telegram:** https://t.me/hashload
+- **YouTube:** https://www.youtube.com/channel/UCl4IApn7H4mZ1V-nmNijL6A
+- **Discord:** https://discord.gg/VBBPhv6m
+- **Horse framework:** https://github.com/HashLoad/horse
+- **Issues for this documentation:** https://github.com/HashLoad/horse-doc/issues

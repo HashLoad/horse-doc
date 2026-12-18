@@ -1,66 +1,84 @@
-Anyone and everyone is welcome to contribute to *horse-doc*!
+---
+title: Como contribuir
+type: iniciante
+order: 1
+---
 
-## Issues
+# Como contribuir
 
-Questions, feature requests and bug reports are all welcome as [discussions or issues](https://github.com/HashLoad/horse-doc/issues/new/choose). 
-You can try to introduce new features available in mkDocs-Material, have a look at [mkdocs-material ](https://squidfunk.github.io/mkdocs-material/reference/) documention
+Toda contribuição é bem-vinda ao **horse-doc** — correção de texto, tradução, exemplo novo ou página nova. Este guia explica como reportar um problema, enviar um pull request e rodar o site localmente.
 
-To make it as simple as possible for us to help you, please include a link to a reference that has inspired you:
+## Antes de começar
+
+- Confira as [issues abertas](https://github.com/HashLoad/horse-doc/issues) para não duplicar um trabalho já em andamento.
+- Para mudanças maiores (página nova, reestruturação do nav, mudança de ferramenta), discuta antes no canal do Telegram [@hashload](https://t.me/hashload). Mudanças triviais — typo, ajuste de formatação — podem ir direto em pull request.
+
+## Reportando issues
+
+Abra uma [issue](https://github.com/HashLoad/horse-doc/issues/new/choose) para perguntas, pedidos de recurso e relatos de bug. Para facilitar a ajuda, inclua:
+
+- O que você esperava encontrar e o que encontrou (com o link da página, se for o caso);
+- Uma referência ou motivação, quando a ideia vier de outra documentação (por exemplo, um link para a página correspondente do Express ou do Fiber);
+- Passos para reproduzir, no caso de um bug do site.
+
+## Pull requests
+
+1. Faça um fork do repositório e clone o seu fork:
+
+    ```bash
+    git clone git@github.com:<seu usuário>/horse-doc.git
+    cd horse-doc
+    ```
+
+2. Crie uma branch a partir da `master`:
+
+    ```bash
+    git checkout -b minha-nova-pagina
+    ```
+
+3. Faça as alterações, confira o build local (abaixo) e envie o pull request para a `master`.
+
+Mantenha cada pull request focado em um assunto. O workflow de build (`build-check.yml`) roda `mkdocs build` em todo PR para a `master` — um PR com o build quebrado não é mergeado.
+
+## Rodando o site localmente
+
+Você precisa de **Python 3.12** (a mesma versão usada pelos workflows do repositório) e **git**.
 
 ```bash
-example: 
-create Frequent Asked Questions for Horse
-inspired by http://expressjs.com/pt-br/starter/faq.html Frequent Asked Questions
-```
-Please try to always include the reference or motivations for your issue.
+# 1. Clone o seu fork e entre no diretório do repositório
+git clone git@github.com:<seu usuário>/horse-doc.git
+cd horse-doc
 
-## Pull Requests
-
-It should be extremely simple to get started and create a Pull Request.
-*horse-doc* is released regularly so you should see your improvements release in a matter of days or weeks.
-
-## You're wellcome
-
-to join us at https://t.me/+2dy_M7JhjEUxMWIx
-
-!!! note
-    Unless your change is trivial (typo, formatting tweak etc.), please create an thread in **Telegram** to discuss the change before
-    creating a pull request.
-
-
-To make contributing as easy and fast as possible, you'll want to run tests and linting locally. Luckily,
-*python* has installed correctly, it doesn't require much effort to do it successfully.
-Because of this, setting up and running the tests should be very simple.
-
-You'll need to have a version between **python 3.7 and 3.10**, **virtualenv**, **git**, and **make** installed.
-
-```bash
-# 1. clone your fork and cd into the repo directory
-git clone git@github.com:<your username>/horse-doc.git
-cd pydantic
-
-# 2. Set up a virtualenv for running tests
-virtualenv venv
-source env/bin/activate
-# Building docs requires 3.7. 
-
-# 3. Install mkdocs-material dependencies
+# 2. Instale as dependências (na raiz do repositório)
 pip install -r requirements.txt
 
-# 4. Checkout a new branch and make your changes
-git checkout -b my-new-feature-branch
-# make your changes...
+# 3. Suba o servidor local de desenvolvimento
+mkdocs serve
+# O site fica disponível em http://127.0.0.1:8000, com reload automático
 
-# 6. Run tests and linting
-mkdocs-material run serve -a PORT
-# there are a few sub-commands in mk-docs you can lear in documentation
-# which you might want to use, but generally just `serve` should be all you need
-
-# 7. Build documentation
-cd docs\
+# 4. Confira o build completo antes de enviar o PR
 mkdocs build
-# if you have changed the documentation make sure it builds successfully
-# you can also use `make docs-serve` to serve the documentation at localhost:8000
-
-# ... commit, push, and create your pull request
 ```
+
+O deploy para o GitHub Pages acontece automaticamente a cada push na `master` (`mkdocs gh-deploy`).
+
+## Regra bilíngue
+
+O site é publicado em **português (padrão) e inglês**:
+
+- Toda página precisa das duas versões: `docs/pagina.md` (pt) e `docs/pagina.en.md` (en). Páginas sem `.en.md` caem no fallback e aparecem em português no site em inglês.
+- O título H1 da página é o título que aparece na navegação — mantenha o H1 da versão en traduzido.
+- Inclua o snippet de abreviações no fim de todas as páginas:
+
+    ```md
+    --8<-- "includes/abbreviations.md"
+    ```
+
+- Os títulos das seções do nav são traduzidos em `mkdocs.yml` (`nav_translations` do plugin i18n). Ao criar uma seção nova, adicione a tradução correspondente.
+
+## Dúvidas
+
+- Dúvidas e suporte da comunidade: canal do Telegram [@hashload](https://t.me/hashload).
+- Bugs e sugestões nesta documentação: [issues do repositório horse-doc](https://github.com/HashLoad/horse-doc/issues).
+
+--8<-- "includes/abbreviations.md"

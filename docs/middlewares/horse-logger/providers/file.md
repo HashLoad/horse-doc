@@ -8,15 +8,17 @@ order: 1
 
 O **[Horse Logger: Provider LogFile](https://github.com/HashLoad/horse-logger-provider-logfile)** é um **provedor oficial** para o middleware [horse-logger](https://github.com/HashLoad/horse-logger) para **imprimir os logs** em suas APIs, em um arquivo físico.
 
-## ⭕ Pré-requisitos
+> **Versão:** 1.0.15 · **Repositório:** [HashLoad/horse-logger-provider-logfile](https://github.com/HashLoad/horse-logger-provider-logfile) · **Branch padrão:** `main`
+
+## Pré-requisitos
 
 [horse-logger](https://github.com/HashLoad/horse-logger) - Horse Logger é um middleware para você **registrar logs** em suas APIs.
 
 [horse-utils-clientip](https://github.com/dliocode/horse-utils-clientip) - Horse Utils Client IP é um middleware para você **capturar o IP dos Clientes** em suas APIs.
 
-_Obs: Se você usa Boss (gerenciador de dependências para Delphi), o Horse Logger e o horse-utils-clientip serão instalados automaticamente ao instalar o horse-logger-provider-console._
+_Obs: Se você usa Boss (gerenciador de dependências para Delphi), o horse-logger e o horse-utils-clientip serão instalados automaticamente ao instalar o horse-logger-provider-logfile._
 
-## ⚙️ Instalação
+## Instalação
 
 Você pode instalar facilmente utilizando o comando [`boss install`](https://github.com/HashLoad/boss):
 
@@ -30,21 +32,24 @@ Ou, se você preferir instalar manualmente, basta adicionar as pastas em seu pro
 ../horse-logger-provider-logfile/src
 ```
 
-## ✔️ Compatibilidade
+## Compatibilidade
 
-| Delphi         | Lazarus              |
-| -------------- | -------------------- |
-| &nbsp;&nbsp;✔️ | &nbsp;&nbsp;&nbsp;✔️ |
+| Delphi | Lazarus |
+| ------ | ------- |
+| ✔️     | ✔️      |
 
-## 🔠 Formatação
+## Formatação
 
-Você pode formatar a saída do log:
+Você pode formatar a saída do log e o diretório de destino com `THorseLoggerLogFileConfig`:
 
-Padrão: `${request_clientip} [${time}] ${request_user_agent} "${request_method} ${request_path_info} ${request_version}" ${response_status} ${response_content_length}`
+| Opção | Descrição | Padrão |
+| ----- | --------- | ------ |
+| `SetLogFormat('...')` | Formato da linha de log, com as variáveis abaixo entre `${...}` | `${request_clientip} [${time}] ${request_user_agent} "${request_method} ${request_path_info} ${request_version}" ${response_status} ${response_content_length}` |
+| `SetDir('...')` | Diretório onde os arquivos de log serão salvos | Não documentado no README |
 
-Valores possíveis: `time`,`time_short`,`execution_time`,`request_clientip`,`request_method`,`request_version`,`request_url`,`request_query`,`request_path_info`,`request_path_translated`,`request_cookie`,`request_accept`,`request_from`,`request_host`,`request_referer`,`request_user_agent`,`request_connection`,`request_derived_from`,`request_remote_addr`,`request_remote_host`,`request_script_name`,`request_server_port`,`request_remote_ip`,`request_internal_path_info`,`request_raw_path_info`,`request_cache_control`,`request_script_name`,`request_authorization`,`request_content_encoding`,`request_content_type`,`request_content_length`,`request_content_version`,`request_content`,`response_version`,`response_reason`,`response_server`,`response_realm`,`response_allow`,`response_location`,`response_log_message`,`response_title`,`response_content_encoding`,`response_content_type`,`response_content_length`,`response_content_version`,`response_content`,`response_status`
+Valores possíveis (46 variáveis): `time`, `time_short`, `execution_time`, `request_clientip`, `request_method`, `request_version`, `request_url`, `request_query`, `request_path_info`, `request_path_translated`, `request_cookie`, `request_accept`, `request_from`, `request_host`, `request_referer`, `request_user_agent`, `request_connection`, `request_derived_from`, `request_remote_addr`, `request_remote_host`, `request_script_name`, `request_server_port`, `request_remote_ip`, `request_internal_path_info`, `request_raw_path_info`, `request_cache_control`, `request_authorization`, `request_content_encoding`, `request_content_type`, `request_content_length`, `request_content_version`, `request_content`, `response_version`, `response_reason`, `response_server`, `response_realm`, `response_allow`, `response_location`, `response_log_message`, `response_title`, `response_content_encoding`, `response_content_type`, `response_content_length`, `response_content_version`, `response_content`, `response_status`
 
-## 🤙 Exemplos de Uso
+## Exemplos de Uso
 
 === "Delphi"
 
@@ -118,13 +123,13 @@ Valores possíveis: `time`,`time_short`,`execution_time`,`request_clientip`,`req
       // Necessário para adicionar o Middleware no Horse:
       THorse.Use(THorseLoggerManager.HorseCallback);
 
-      THorse.Get('/ping');
+      THorse.Get('/ping', GetPing);
 
-      THorse.Listen(9000, OnListen);
+      THorse.Listen(9000);
     end.
     ```
 
-## 📝 Exemplos de Saída
+## Exemplos de Saída
 
 Usando a opção de formatação padrão de log, a saída será algo assim:
 
@@ -138,10 +143,10 @@ Usando a opção de formatação padrão de log, a saída será algo assim:
 0:0:0:0:0:0:0:1 [06/outubro/2021 10:35:33.590] PostmanRuntime/7.28.4 "GET /ping HTTP/1.1" 200 4
 ```
 
-## ⚠️ Avisos
+## Avisos
 
 - Link para o repositório: [https://github.com/HashLoad/horse-logger-provider-logfile](https://github.com/HashLoad/horse-logger-provider-logfile).
 - Caso tenha alguma sugestão, envie um **Pull Request**.
-- O `horse-logger-provider-logfile` é gratuito e Open Source, está licenciado pela [MIT License](https://github.com/HashLoad/horse-logger-provider-logfile/blob/master/LICENSE).
+- O `horse-logger-provider-logfile` é gratuito e Open Source, está licenciado pela [MIT License](https://github.com/HashLoad/horse-logger-provider-logfile/blob/main/LICENSE).
 
 --8<-- "includes/abbreviations.md"

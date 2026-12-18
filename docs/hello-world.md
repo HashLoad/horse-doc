@@ -6,18 +6,17 @@ order: 1
 
 # Olá mundo!
 
-Independente da IDE que estiver utilizando, crie um projeto do tipo `Console Application` e salve o projeto com o nome que você quiser. Após salvar o projeto, siga o 
-[guia de instalação](../installation) para instalar o Horse na sua aplicação. Após criar o seu projeto e instalar o Horse, inclua o seguinte código em sua aplicação:
+Independente da IDE que estiver utilizando, crie um projeto do tipo `Console Application` e salve o projeto com o nome que você quiser. Após salvar o projeto, siga o [guia de instalação](installation.md) para instalar o Horse na sua aplicação. Após criar o seu projeto e instalar o Horse, inclua o seguinte código em sua aplicação:
 
-===  "Delphi"
+=== "Delphi"
 
-    ``` delphi
-    uses 
-      System.SysUtils, 
+    ```delphi
+    uses
+      System.SysUtils,
       Horse;
 
     const
-        HORSE_PORT = 9000;
+      HORSE_PORT = 9000;
 
     begin
       THorse.Get('/',
@@ -27,16 +26,16 @@ Independente da IDE que estiver utilizando, crie um projeto do tipo `Console App
         end);
 
       THorse.Listen(HORSE_PORT,
-        procedure(Horse: THorse)
+        procedure
         begin
-          Writeln(Format('O servidor está rodando em %s:%d', [Horse.Host, Horse.Port]));
+          Writeln(Format('O servidor está rodando em %s:%d', [THorse.Host, THorse.Port]));
         end);
     end.
     ```
 
-===  "Lazarus"
+=== "Lazarus"
 
-    ``` delphi
+    ```delphi
     {$MODE DELPHI}{$H+}
 
     uses
@@ -51,22 +50,22 @@ Independente da IDE que estiver utilizando, crie um projeto do tipo `Console App
       Res.Send('Ola Mundo!');
     end;
 
-    procedure HorseListenCallback(Horse: THorse);
+    procedure HorseListenCallback;
     begin
-      Writeln(Format('O servidor esta rodando em %s:%d', [Horse.Host, Horse.Port]));
+      Writeln(Format('O servidor esta rodando em %s:%d', [THorse.Host, THorse.Port]));
     end;
 
     begin
       THorse.Get('/', GetHelloWorld);
       THorse.Listen(HORSE_PORT, HorseListenCallback);
-    end. 
+    end.
     ```
 
 A aplicação irá iniciar um servidor escutando na porta 9000.
 
-Agora, compile e rode a aplicação. Você verá no console a seguinte mensagem: **Servidor rodando em 0.0.0.0:9000**
+Agora, compile e rode a aplicação. Você verá no console a seguinte mensagem: **O servidor está rodando em 0.0.0.0:9000**
 
-A Aplicação irá responder com a mensagem "Olá Mundo" na rota **(/)** para o *cliente* que fizer a *requisição*. Para qualquer outra rota, ela irá responder com uma mensagem "Not Found" e *status code* 404 (Não encontrado)
+A aplicação irá responder com a mensagem "Olá, mundo!" na rota **(/)** para o *cliente* que fizer a *requisição*. Para qualquer outra rota, ela irá responder com uma mensagem "Not Found" e *status code* 404 (Não encontrado).
 
 Então abra o browser, digite http://localhost:9000/ para acessar a sua primeira rota.
 
@@ -74,9 +73,9 @@ Então abra o browser, digite http://localhost:9000/ para acessar a sua primeira
 
 Caso não tenha necessidade de printar alguma mensagem no console, ou então não quer alterar a porta padrão utilizada pelo Horse, pode simplificar ainda mais o código, deixando da seguinte forma:
 
-===  "Delphi"
+=== "Delphi"
 
-    ``` delphi
+    ```delphi
     uses Horse;
 
     begin
@@ -90,9 +89,9 @@ Caso não tenha necessidade de printar alguma mensagem no console, ou então nã
     end.
     ```
 
-===  "Lazarus"
+=== "Lazarus"
 
-    ``` delphi
+    ```delphi
     {$MODE DELPHI}{$H+}
 
     uses Horse;
@@ -105,9 +104,9 @@ Caso não tenha necessidade de printar alguma mensagem no console, ou então nã
     begin
       THorse.Get('/', GetHelloWorld);
       THorse.Listen;
-    end. 
+    end.
     ```
 
-Pronto! Agora você está hápto para trabalhar com o Horse...
+Pronto! Agora você está apto para trabalhar com o Horse. O próximo passo é entender como declarar rotas — veja [Roteamento básico](basic-routing.md).
 
 --8<-- "includes/abbreviations.md"

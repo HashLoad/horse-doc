@@ -6,7 +6,11 @@ order: 1
 
 # Horse Compression
 
-O **[Horse Compression](https://github.com/HashLoad/horse-compression)** é um middleware para você **Compactar Conteúdos** em suas APIs.
+O **[Horse Compression](https://github.com/HashLoad/horse-compression)** é o middleware que comprime o conteúdo da resposta antes de enviá-lo ao cliente. Ele não escolhe o algoritmo sozinho: a compressão só acontece se o cliente enviar o header `Accept-Encoding` com `deflate` ou `gzip`. A economia é grande em respostas JSON volumosas — e o custo é um pouco mais de CPU por requisição.
+
+- **Versão:** 1.1.15
+- **Repositório:** [HashLoad/horse-compression](https://github.com/HashLoad/horse-compression)
+- **Licença:** MIT
 
 ## ⚙️ Instalação
 
@@ -16,7 +20,7 @@ Você pode instalar facilmente utilizando o comando [`boss install`](https://git
 boss install horse-compression
 ```
 
-Ou, se você preferir instalar manualmente, basta adicionar as pastas em seu projeto, em _Project > Options > Resource Compiler > Directories and Conditionals > Include file search path_:
+Ou, se você preferir instalar manualmente, basta adicionar a pasta em seu projeto, em _Project > Options > Resource Compiler > Directories and Conditionals > Include file search path_:
 
 ```
 ../horse-compression/src
@@ -24,20 +28,22 @@ Ou, se você preferir instalar manualmente, basta adicionar as pastas em seu pro
 
 ## ✔️ Compatibilidade
 
-| Tipo           | Delphi               |
-| -------------- | -------------------- |
-| &nbsp;&nbsp;✔️ | &nbsp;&nbsp;&nbsp;✔️ |
+| Delphi | Lazarus |
+| ------ | ------- |
+| ✔️ | ✔️ |
 
-## ☑️ Tipos de Compactação
+## ☑️ Tipos de compressão
 
 Atualmente, o middleware está preparado para compactar os dados usando DEFLATE e GZIP.
 
-| Tipo    | Delphi         | Lazarus              |
-| ------- | -------------- | -------------------- |
-| DEFLATE | &nbsp;&nbsp;✔️ | &nbsp;&nbsp;&nbsp;✔️ |
-| GZIP    | &nbsp;&nbsp;✔️ | &nbsp;&nbsp;&nbsp;❌ |
+| Tipo | Delphi | Lazarus |
+| ---- | ------ | ------- |
+| DEFLATE | ✔️ | ✔️ |
+| GZIP | ✔️ | ❌ |
 
-## 🤙 Exemplos de Uso
+> **Nota:** a tabela acima é a do README do middleware. No fonte atual (`Horse.Compression.pas`, branch `master`) já existe uma implementação de GZIP para FPC (header GZIP + deflate cru + CRC32, conforme a RFC 1952) — o README pode estar desatualizado. Até a confirmação dos mantenedores, considere GZIP no Lazarus como não suportado.
+
+## 🤙 Exemplo mínimo
 
 === "Delphi"
 
@@ -45,16 +51,13 @@ Atualmente, o middleware está preparado para compactar os dados usando DEFLATE 
     uses
       Horse,
       Horse.Jhonson,
-      Horse.Compression, // Está unit é necessária
+      Horse.Compression, // Esta unit é necessária
       System.JSON;
 
     begin
       THorse
         .Use(Compression()) // Tem que ser antes do Jhonson
         .Use(Jhonson);
-
-      // Você pode definir o limite de compactação:
-      // THorse.Use(Compression(1024));
 
       THorse.Get('/ping',
         procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
@@ -64,12 +67,12 @@ Atualmente, o middleware está preparado para compactar os dados usando DEFLATE 
         begin
           LPong := TJSONArray.Create;
           for I := 0 to 1000 do
-          LPong.Add(TJSONObject.Create(TJSONPair.Create('ping', 'pong')));
+            LPong.Add(TJSONObject.Create(TJSONPair.Create('ping', 'pong')));
           Res.Send(LPong);
         end);
 
       THorse.Listen(9000);
-    end;
+    end.
     ```
 
 === "Lazarus"
@@ -83,7 +86,7 @@ Atualmente, o middleware está preparado para compactar os dados usando DEFLATE 
       {$ENDIF}{$ENDIF}
       Horse,
       Horse.Jhonson,
-      Horse.Compression, // Está unit é necessária
+      Horse.Compression, // Esta unit é necessária
       fpjson,
       SysUtils;
 
@@ -108,23 +111,47 @@ Atualmente, o middleware está preparado para compactar os dados usando DEFLATE 
         .Use(Compression()) // Tem que ser antes do Jhonson
         .Use(Jhonson);
 
-      // Você pode definir o limite de compactação:
-      // THorse.Use(Compression(1024));
-
       THorse.Get('/ping', GetPing);
 
       THorse.Listen(9000);
     end.
     ```
 
+## ⚙️ Configuração — o limite de compressão
+
+A única opção é o *threshold* em bytes:
+
+| Opção | Descrição | Padrão |
+| ----- | --------- | ------ |
+| `Compression(threshold)` | Tamanho mínimo da resposta (em bytes) para comprimir | `1024` |
+
+```delphi
+// Você pode definir o limite de compressão:
+THorse.Use(Compression(1024));
+```
+
+Por padrão, respostas com **1024 bytes ou menos não são comprimidas** — comprimir respostas pequenas não vale o custo de CPU e pode até deixá-las maiores.
+
 ## 🚀 Estatísticas
 
-Usando o middleware, a resposta foi aproximadamente 67 vezes menor. Os dados foram coletados por meio do projeto disponível na pasta [samples (delphi)](https://github.com/HashLoad/horse-compression/tree/master/samples/delphi). Por padrão, respostas menores ou iguais a 1024 bytes não serão compactadas.
+Usando o middleware, a resposta foi aproximadamente 67 vezes menor. Os dados foram coletados por meio do projeto disponível na pasta [samples (delphi)](https://github.com/HashLoad/horse-compression/tree/master/samples/delphi).
 
-| Propriedade    | Sem o Middleware | Com o Middleware |
-| -------------- | ---------------- | ---------------- |
-| Temp(ms)       | 108              | 126              |
-| Tamanho(bytes) | 15.770           | 236              |
+| Propriedade | Sem o middleware | Com o middleware |
+| ----------- | ---------------- | ---------------- |
+| Tempo (ms) | 108 | 126 |
+| Tamanho (bytes) | 15.770 | 236 |
+
+## Ordem na cadeia — obrigatória
+
+O `Compression` **tem que ser registrado antes do `Jhonson`**:
+
+```delphi
+THorse
+  .Use(Compression()) // antes
+  .Use(Jhonson);
+```
+
+Se a ordem for invertida, a compressão não acontece — o middleware age sobre a resposta depois do `Next()`, e precisa envolver o Jhonson para comprimir o corpo já serializado. Veja [Usando middlewares](using-middlewares.md) e [Middlewares no Horse](middlewares.md).
 
 ## ⚠️ Avisos
 

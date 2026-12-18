@@ -6,17 +6,23 @@ order: 1
 
 # Horse JWT
 
-O **[Horse JWT](https://github.com/HashLoad/horse-jwt)** é um middleware para você trabalhar com **[JWT](https://jwt.io/)** em suas APIs.
+O **[Horse JWT](https://github.com/HashLoad/horse-jwt)** é o middleware de autenticação via **[JWT](https://jwt.io/)** do Horse: ele valida o token enviado no header `Authorization` e, se o token for válido, deixa o payload disponível para o handler. Ele não cria tokens — a criação é feita pela sua aplicação, com a biblioteca JOSE (Delphi) — e não é um sistema de login: a validação de usuário e senha continua sendo responsabilidade da sua rota.
+
+- **Versão:** 2.0.23
+- **Repositório:** [HashLoad/horse-jwt](https://github.com/HashLoad/horse-jwt)
+- **Licença:** MIT
 
 ## ⭕ Pré-requisitos
 
+O middleware depende de uma biblioteca JWT por compilador — o Boss resolve o pré-requisito ao instalar:
+
 === "Delphi"
 
-    - [**delphi-jose-jwt**](https://github.com/paolo-rossi/delphi-jose-jwt) - JOSE é um padrão que fornece uma abordagem geral para a assinatura e criptografia de qualquer conteúdo.
+    - [**delphi-jose-jwt**](https://github.com/paolo-rossi/delphi-jose-jwt) — JOSE é o padrão para assinatura e criptografia de conteúdo.
 
 === "Lazarus"
 
-    - [**hashlib4pascal**](https://github.com/andre-djsystem/hashlib4pascal) - é uma biblioteca de hashing Object Pascal lançada sob a licença MIT permissiva que fornece uma interface fácil de usar para computar hashes e somas de verificação de dados. Ele também suporta hash baseado em estado (incremental).
+    - [**hashlib4pascal**](https://github.com/andre-djsystem/hashlib4pascal) — biblioteca de hashing Object Pascal, licença MIT.
 
 ## ⚙️ Instalação
 
@@ -57,13 +63,11 @@ Ou, se você preferir instalar manualmente, basta adicionar as pastas em seu pro
 
 ## ✔️ Compatibilidade
 
-| Delphi         | Lazarus              |
-| -------------- | -------------------- |
-| &nbsp;&nbsp;✔️ | &nbsp;&nbsp;&nbsp;✔️ |
+| Delphi | Lazarus |
+| ------ | ------- |
+| ✔️ | ✔️ |
 
-## ⚡️ Início Rápido
-
-- Todas as solicitações precisam de autorização de token:
+## 🤙 Início rápido — todas as rotas exigem token
 
 === "Delphi"
 
@@ -73,7 +77,7 @@ Ou, se você preferir instalar manualmente, basta adicionar as pastas em seu pro
     begin
       THorse.Use(HorseJWT('MY-PASSWORD'));
 
-      THorse.Post('ping',
+      THorse.Post('/ping',
         procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
         begin
           Res.Send('pong');
@@ -108,7 +112,11 @@ Ou, se você preferir instalar manualmente, basta adicionar as pastas em seu pro
     end.
     ```
 
-- Algumas rotas requerem autenticação:
+Com o registro global, **toda** requisição sem token válido é recusada com `401 Unauthorized` e o handler não roda.
+
+## 🤙 Uso por rota — só algumas rotas exigem token
+
+Use `AddCallback` para aplicar o middleware só à próxima rota registrada:
 
 === "Delphi"
 
@@ -116,7 +124,7 @@ Ou, se você preferir instalar manualmente, basta adicionar as pastas em seu pro
     uses Horse, Horse.JWT;
 
     begin
-      THorse.Get('ping',
+      THorse.Get('/ping',
         procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
         begin
           Res.Send('pong');
@@ -124,7 +132,7 @@ Ou, se você preferir instalar manualmente, basta adicionar as pastas em seu pro
 
       THorse
         .AddCallback(HorseJWT('MY-PASSWORD'))
-        .Get('private',
+        .Get('/private',
           procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
           begin
             Res.Send('route private');
@@ -160,41 +168,75 @@ Ou, se você preferir instalar manualmente, basta adicionar as pastas em seu pro
 
       THorse
         .AddCallback(HorseJWT('my-private-key'))
-        .Get('private', GetPrivate);
+        .Get('/private', GetPrivate);
 
       THorse.Listen(9000);
     end.
     ```
 
-## 🤙 Exemplos de Uso
+## ⚙️ Configuração — `THorseJWTConfig`
 
-#### Como criar um token?
+A configuração é fluente, via `THorseJWTConfig.New`:
 
-```pascal
+| Opção | Descrição | Padrão |
+| ----- | --------- | ------ |
+| `SkipRoutes(['public'])` | Rotas que não exigem token (o middleware normaliza o caminho com `/` inicial) | Nenhuma rota pulada |
+| `SessionClass(TMyClaims)` | Classe de payload personalizada (herda de `TJWTClaims`); o payload passa a ser lido via `Req.Session<TMyClaims>` | Payload como `TJSONObject` |
+| `Header('X-Token')` | Header onde o token é lido | `Authorization` |
+| `IsRequiredSubject(True)` | Exige a claim `sub` no token | `False` |
+| `IsRequiredIssuedAt(True)` | Exige a claim `iat` no token | `False` |
+| `IsRequiredNotBefore(True)` | Exige a claim `nbf` no token | `False` |
+| `IsRequiredExpirationTime(True)` | Exige a claim `exp` no token | `False` |
+| `IsRequireAudience(True)` | Exige a claim `aud` no token | `False` |
+| `ExpectedAudience(['api'])` | Valores aceitos para a claim `aud` | Nenhum |
+
+Exemplo com rotas públicas:
+
+```delphi
+THorse.Use(HorseJWT('MY-PASSWORD', THorseJWTConfig.New.SkipRoutes(['public'])));
+
+THorse.Get('/public',
+  procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
+  begin
+    Res.Send('public route');
+  end);
+
+THorse.Get('/private',
+  procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
+  begin
+    Res.Send('private route');
+  end);
+```
+
+## Criando um token (Delphi)
+
+A criação do token é feita com o `delphi-jose-jwt`, fora do middleware. O exemplo abaixo usa o algoritmo SHA256 — o único documentado no README:
+
+```delphi
 uses
   Horse, Horse.JWT,
   JOSE.Core.JWT, JOSE.Core.Builder,
   System.DateUtils, System.SysUtils;
 
 begin
-  THorse.Post('create-token',
+  THorse.Post('/create-token',
     procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
     var
       LJWT: TJWT;
-      LToken: String;
+      LToken: string;
     begin
       LJWT := TJWT.Create();
       try
-        // Entre com os dados do Payload
+        // Dados do payload
         LJWT.Claims.Expiration := IncHour(Now, 1);
 
-        // Gerando do Token
+        // Gerando o token
         LToken := TJOSE.SHA256CompactToken('MY-PASSWORD', LJWT);
       finally
         FreeAndNil(LJWT);
       end;
 
-      // Enviando o Token
+      // Enviando o token
       Res.Send(LToken);
     end);
 
@@ -202,12 +244,11 @@ begin
 end.
 ```
 
-#### Como criar um Payload personalizado?
+## Payload personalizado — `TMyClaims`
 
-- Aqui está um exemplo de uma classe de Payload personalizada.
-- Para os exemplos a seguir, é necessário usar esta classe.
+Para ler campos próprios do token (id, nome, e-mail...), crie uma classe de claims herdando de `TJWTClaims`. Esta classe é usada em todos os exemplos abaixo:
 
-```pascal
+```delphi
 unit MyClaims;
 
 interface
@@ -267,54 +308,53 @@ end;
 end.
 ```
 
-#### Como criar um token com o Payload personalizado?
+### Criando um token com o payload personalizado
 
-```pascal
+```delphi
 uses
   Horse, Horse.JWT,
-
   MyClaims in 'MyClaims.pas',
-
   JOSE.Core.JWT, JOSE.Core.Builder,
   System.DateUtils, System.SysUtils;
 
 begin
-  THorse.Post('create-token',
-  procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
-  var
-    LJWT: TJWT;
-    LClaims: TMyClaims;
-    LToken: String;
-  begin
-    // Adicionar a Classe
-    LJWT := TJWT.Create(TMyClaims);
-    try
-      // Casting usando a classe
-      LClaims := TMyClaims(LJWT.Claims);
+  THorse.Post('/create-token',
+    procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
+    var
+      LJWT: TJWT;
+      LClaims: TMyClaims;
+      LToken: string;
+    begin
+      // Informar a classe de claims
+      LJWT := TJWT.Create(TMyClaims);
+      try
+        LClaims := TMyClaims(LJWT.Claims);
 
-      // Entre com os dados do Payload
-      LClaims.Expiration := IncHour(Now, 1);
-      LClaims.Id := '1';
-      LClaims.Name := 'Horse';
-      LClaims.Email := 'horse@jwt.com';
+        // Dados do payload
+        LClaims.Expiration := IncHour(Now, 1);
+        LClaims.Id := '1';
+        LClaims.Name := 'Horse';
+        LClaims.Email := 'horse@jwt.com';
 
-      // Gerando o token
-      LToken := TJOSE.SHA256CompactToken('MY-PASSWORD', LJWT);
-    finally
-      FreeAndNil(LJWT);
-    end;
+        // Gerando o token
+        LToken := TJOSE.SHA256CompactToken('MY-PASSWORD', LJWT);
+      finally
+        FreeAndNil(LJWT);
+      end;
 
-    // Enviando o token
-    Res.Send(LToken);
-  end);
+      // Enviando o token
+      Res.Send(LToken);
+    end);
 
   THorse.Listen(9000);
 end.
 ```
 
-#### Como ler um Payload personalizado
+### Lendo o payload — via `Req.Session<TMyClaims>`
 
-```pascal
+Informe a classe com `SessionClass` ao registrar o middleware e leia o payload na rota:
+
+```delphi
 uses
   Horse, Horse.JWT,
   MyClaims in 'MyClaims.pas',
@@ -322,86 +362,14 @@ uses
 
 begin
   THorse
-    .AddCallback(HorseJWT('MY-PASSWORD', TMyClaims)) // Adicionar a classe do Payload customizado
-    .Get('ping',
+    .AddCallback(HorseJWT('MY-PASSWORD', THorseJWTConfig.New.SessionClass(TMyClaims)))
+    .Get('/ping',
       procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
       var
         LClaims: TMyClaims;
         LId, LName, LEmail: string;
       begin
-        // Pegando as informações do Payload pela sessão
-        LClaims := Req.Session<TMyClaims>;
-
-        LId := LClaims.Id;
-        LName := LClaims.Name;
-        LEmail := LClaims.Email;
-
-        Res.Send(Format('Eu sou %s e este é meu email %s',[LName, LEmail]));
-      end);
-
-  THorse.Listen(9000);
-end.
-```
-
-#### Como criar rotas públicas e privadas?
-
-```pascal
-uses
-  Horse, Horse.JWT,
-
-  MyClaims in 'MyClaims.pas',
-
-  JOSE.Core.JWT, JOSE.Core.Builder,
-  System.DateUtils, System.SysUtils;
-
-begin
-  // Criar token
-  THorse.Post('create-token',
-    procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
-    var
-      LJWT: TJWT;
-      LClaims: TMyClaims;
-      LToken: String;
-    begin
-      // Adicionar a classe
-      LJWT := TJWT.Create(TMyClaims);
-      try
-        // Casting usando a classe
-        LClaims := TMyClaims(LJWT.Claims);
-
-        // Entrar com os dados do Payload
-        LClaims.Expiration := IncHour(Now, 1);
-        LClaims.Id := '1';
-        LClaims.Name := 'Horse';
-        LClaims.Email := 'horse@jwt.com';
-
-        // Gerar o token
-        LToken := TJOSE.SHA256CompactToken('MY-PASSWORD', LJWT);
-      finally
-        FreeAndNil(LJWT);
-      end;
-
-      // Enviar o token
-      Res.Send(LToken);
-    end);
-
-  // Rota publica
-  THorse.Get('public',
-    procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
-    begin
-      Res.Send('Route public');
-    end);
-
-  // Rota privada
-  THorse
-    .AddCallback(HorseJWT('MY-PASSWORD', TMyClaims)) // Adicionar a classe do Payload customizado
-    .Get('private',
-      procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
-      var
-        LClaims: TMyClaims;
-        LId, LName, LEmail: string;
-      begin
-        // Pegando as informações do Payload pela sessão
+        // Pegando as informações do payload pela sessão
         LClaims := Req.Session<TMyClaims>;
 
         LId := LClaims.Id;
@@ -415,8 +383,67 @@ begin
 end.
 ```
 
+### Lendo o payload — via `Req.Services.Resolve` (sem conflito de `Session`)
+
+Se a sua aplicação já usa `Req.Session` para outros fins (sessão de banco de dados, perfil próprio etc.), leia o payload no contêiner de injeção de dependência em vez de na sessão:
+
+```delphi
+uses
+  Horse, Horse.JWT,
+  MyClaims in 'MyClaims.pas',
+  System.SysUtils;
+
+begin
+  THorse
+    .AddCallback(HorseJWT('MY-PASSWORD', THorseJWTConfig.New.SessionClass(TMyClaims)))
+    .Get('/ping',
+      procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
+      var
+        LClaims: TMyClaims;
+      begin
+        // Lendo as claims do contêiner de serviços, e não da sessão
+        LClaims := Req.Services.Resolve(TMyClaims) as TMyClaims;
+
+        Res.Send(Format('Olá %s, seu email é %s', [LClaims.Name, LClaims.Email]));
+      end);
+
+  THorse.Listen(9000);
+end.
+```
+
+Sem `SessionClass`, o payload é registrado como um `TJSONObject` e se lê da mesma forma:
+
+```delphi
+uses
+  Horse, Horse.JWT,
+  System.JSON,
+  System.SysUtils;
+
+begin
+  THorse.Use(HorseJWT('MY-PASSWORD'));
+
+  THorse.Get('/ping',
+    procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
+    var
+      LClaims: TJSONObject;
+    begin
+      LClaims := Req.Services.Resolve(TJSONObject) as TJSONObject;
+
+      Res.Send('Subject: ' + LClaims.GetValue('sub').Value);
+    end);
+
+  THorse.Listen(9000);
+end.
+```
+
+## Ordem na cadeia
+
+O JWT é um middleware de autenticação: registre-o **depois** do `Jhonson` (para que o corpo já esteja parseado quando o handler rodar) e próximo do handler, como na composição típica — `HandleException → Logger → CORS → Jhonson → JWT`. Rotas registradas antes de um `AddCallback` não passam pelo middleware; veja [Usando middlewares](using-middlewares.md).
+
 ## ⚠️ Avisos
 
+- Guarde o segredo (`'MY-PASSWORD'` nos exemplos) fora do código-fonte — em variável de ambiente ou cofre de segredos. Quem tem o segredo pode assinar qualquer token.
+- O README do middleware documenta apenas o algoritmo SHA256 para a criação do token; outros algoritmos não são documentados aqui.
 - Link para o repositório: [https://github.com/HashLoad/horse-jwt](https://github.com/HashLoad/horse-jwt).
 - Caso tenha alguma sugestão, envie um **Pull Request**.
 - O `horse-jwt` é gratuito e Open Source, está licenciado pela [MIT License](https://github.com/HashLoad/horse-jwt/blob/master/LICENSE).

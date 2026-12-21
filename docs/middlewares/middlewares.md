@@ -72,7 +72,7 @@ Estes middlewares são criados e mantidos pela comunidade Horse. Se você criou 
 | [dliocode/query](https://github.com/dliocode/horse-query) | ✔️ | ❌ |
 | [CarlosHe/healthcheck](https://github.com/CarlosHe/horse-healthcheck) | ✔️ | ❌ |
 | [CarlosHe/staticfiles](https://github.com/CarlosHe/horse-staticfiles) | ✔️ | ❌ |
-| [CachopaWeb/horse-server-static](https://github.com/CachopaWeb/horse-server-static) | ✔️ | ❌ |
+| [CachopaWeb/horse-server-static](https://github.com/CachopaWeb/horse-server-static) | ✔️ | ✔️ |
 | [arvanus/horse-exception-logger](https://github.com/arvanus/horse-exception-logger) | ✔️ | ✔️ |
 | [claudneysessa/Horse-CSResponsePagination](https://github.com/claudneysessa/Horse-CSResponsePagination) | ✔️ | ❌ |
 | [claudneysessa/Horse-XSuperObjects](https://github.com/claudneysessa/Horse-XSuperObjects) | ✔️ | ❌ |
@@ -80,14 +80,43 @@ Estes middlewares são criados e mantidos pela comunidade Horse. Se você criou 
 | [andre-djsystem/horse-manipulate-request](https://github.com/andre-djsystem/horse-manipulate-request) | ✔️ | ✔️ |
 | [andre-djsystem/horse-manipulate-response](https://github.com/andre-djsystem/horse-manipulate-response) | ✔️ | ✔️ |
 | [antoniojmsjr/Horse-IPGeoLocation](https://github.com/antoniojmsjr/Horse-IPGeoLocation) | ✔️ | ❌ |
+| [antoniojmsjr/Horse-XMLDoc](https://github.com/antoniojmsjr/Horse-XMLDoc) | ✔️ | ❌ |
+| [isaquepinheiro/horse-jsonbr](https://github.com/HashLoad/JSONBr) | ✔️ | ❌ |
+| [IagooCesaar/Horse-JsonInterceptor](https://github.com/IagooCesaar/Horse-JsonInterceptor) | ✔️ | ❌ |
+| [dliocode/horse-datalogger](https://github.com/dliocode/horse-datalogger) | ✔️ | ❌ |
+| [weslleycapelari/horse-documentation](https://github.com/weslleycapelari/horse-documentation) | ✔️ | ❌ |
+| [weslleycapelari/horse-validator](https://github.com/weslleycapelari/horse-validator) | ✔️ | ❌ |
+| [regyssilveira/horse-rate-limit](https://github.com/regyssilveira/horse-rate-limit) | ✔️ | ✔️ |
+| [regyssilveira/horse-compression-v2](https://github.com/regyssilveira/horse-compression-v2) | ✔️ | ✔️ |
+| [regyssilveira/horse-static](https://github.com/regyssilveira/horse-static) | ✔️ | ✔️ |
+| [regyssilveira/horse-dto](https://github.com/regyssilveira/horse-dto) | ✔️ | ✔️ |
+| [regyssilveira/horse-rbac](https://github.com/regyssilveira/horse-rbac) | ✔️ | ✔️ |
+| [regyssilveira/horse-schema-validation](https://github.com/regyssilveira/horse-schema-validation) | ✔️ | ✔️ |
+| [regyssilveira/horse-multipart](https://github.com/regyssilveira/horse-multipart) | ✔️ | ✔️ |
+| [regyssilveira/horse-helmet](https://github.com/regyssilveira/horse-helmet) | ✔️ | ✔️ |
+| [regyssilveira/horse-ssl-redirect](https://github.com/regyssilveira/horse-ssl-redirect) | ✔️ | ✔️ |
+| [regyssilveira/horse-crud](https://github.com/regyssilveira/horse-crud) | ✔️ | ✔️ |
+| [regyssilveira/horse-request-id](https://github.com/regyssilveira/horse-request-id) | ✔️ | ✔️ |
+| [regyssilveira/horse-sanitize](https://github.com/regyssilveira/horse-sanitize) | ✔️ | ✔️ |
+| [usofm/horse-neon](https://github.com/usofm/horse-neon) | ✔️ | ❌ |
 | [marcelojaloto/SwagDoc](https://github.com/marcelojaloto/SwagDoc) | ✔️ | ❌ |
 
 O **SwagDoc** é o único middleware da comunidade com página própria nesta documentação: [SwagDoc](swagdoc.md) — ele gera o documento OpenAPI/Swagger da API e publica a interface de documentação. O **gbswagger** é o antecessor do SwagDoc: se você usa o gbswagger, veja o [guia de migração gbswagger → SwagDoc](https://github.com/marcelojaloto/SwagDoc/blob/master/Migration-gbswagger-to-SwagDoc.pt-BR.md).
 
+## 📊 Telemetria
+
+Estes middlewares são focados em observabilidade, métricas e rastreamento da aplicação:
+
+| Middleware | Delphi | Lazarus |
+| --- | --- | --- |
+| [marcobreveglieri/horse-prometheus-metrics](https://github.com/marcobreveglieri/horse-prometheus-metrics) | ✔️ | ❌ |
+| [regyssilveira/horse-opentelemetry](https://github.com/regyssilveira/horse-opentelemetry) | ✔️ | ✔️ |
+| [regyssilveira/horse-prometheus](https://github.com/regyssilveira/horse-prometheus) | ✔️ | ✔️ |
+
 ## ⚠️ Avisos
 
 - A **HashLoad não dá suporte** aos middlewares oferecidos pela comunidade. Dúvidas e problemas devem ser tratados diretamente no repositório de cada projeto.
-- As versões na tabela de oficiais são as últimas releases conhecidas no levantamento de dezembro de 2026; confira a versão atual no repositório de cada middleware antes de instalar. A compatibilidade do Response Cache com Delphi/Lazarus ainda não foi confirmada — o README dele não traz essa informação.
+- As versões na tabela de oficiais foram conferidas em 21/12/2026 e continuam sendo as últimas releases; confira a versão atual no repositório de cada middleware antes de instalar. A compatibilidade do Response Cache com Delphi/Lazarus ainda não foi confirmada — o README dele não traz essa informação.
 - Caso tenha alguma sugestão, envie um **Pull Request**.
 
 --8<-- "includes/abbreviations.md"
